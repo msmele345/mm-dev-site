@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 import { spawnSync } from "node:child_process";
 import { birdsview } from "@/content/projects/authored/birdsview";
 import { contrast, cssColor } from "./support/color";
+import { expectRenderedFont } from "./support/rendered-font";
 
 test("published birdsview case study renders complete curated content, artwork, fonts, metadata, and leaves featured wall unchanged", async ({ page, request }) => {
   const response = await page.goto("/work/birdsview");
@@ -52,13 +53,8 @@ test("published birdsview case study renders complete curated content, artwork, 
 
   // Real browser font check
   await page.evaluate(() => document.fonts.ready);
-  const loadedFonts = await page.evaluate(() =>
-    [...document.fonts].filter((f) => f.status === "loaded").map((f) => f.family),
-  );
-  expect(loadedFonts.some((family) => family.includes("Libre Caslon Display"))).toBe(true);
-  expect(loadedFonts.some((family) => family.includes("DM Sans"))).toBe(true);
-  await expect(article.getByRole("heading", { level: 1 })).toHaveCSS("font-family", /Libre Caslon Display/i);
-  await expect(article.locator(".case__pitch")).toHaveCSS("font-family", /DM Sans/i);
+  await expectRenderedFont(article.getByRole("heading", { level: 1 }), "Libre Caslon Display");
+  await expectRenderedFont(article.locator(".case__pitch"), "DM Sans");
 
   // Palette distinctness and contrast on ground and panel
   const { ground, panel, ink, mute, accent } = birdsview.tile.palette;

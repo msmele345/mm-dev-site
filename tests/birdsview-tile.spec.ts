@@ -3,6 +3,7 @@ import type { ChildProcess } from "node:child_process";
 import { rmSync } from "node:fs";
 import { birdsview } from "@/content/projects/authored/birdsview";
 import { contrast, cssColor, parseColor, type Rgb } from "./support/color";
+import { expectRenderedFont } from "./support/rendered-font";
 import {
   createShowcaseApp,
   writeFeaturedSelection,
@@ -84,13 +85,8 @@ test.describe("birdsview bespoke globe tile and Site intro seam", () => {
     await expect(stage.locator("svg.birdsview-tile__globe-svg")).toBeVisible();
 
     // Real browser font loading check (not inferred from displayFace)
-    const loadedFonts = await page.evaluate(() =>
-      [...document.fonts].filter((f) => f.status === "loaded").map((f) => f.family),
-    );
-    expect(loadedFonts.some((family) => family.includes("Libre Caslon Display"))).toBe(true);
-    expect(loadedFonts.some((family) => family.includes("DM Sans"))).toBe(true);
-    await expect(tile.locator("strong")).toHaveCSS("font-family", /Libre Caslon Display/i);
-    await expect(tile.locator(".birdsview-tile__pitch")).toHaveCSS("font-family", /DM Sans/i);
+    await expectRenderedFont(tile.locator("strong"), "Libre Caslon Display");
+    await expectRenderedFont(tile.locator(".birdsview-tile__pitch"), "DM Sans");
 
     // Palette & contrast checks
     await expect(tile).toHaveCSS("background-color", cssColor(birdsview.tile.palette.ground));

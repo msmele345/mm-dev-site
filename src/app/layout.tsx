@@ -1,21 +1,25 @@
 import type { Metadata, Viewport } from "next";
-import { Bebas_Neue, IBM_Plex_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { socialMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const display = Bebas_Neue({
-  variable: "--font-display",
-  subsets: ["latin"],
+// Vendored like the identity faces in src/fonts.ts: builds never fetch fonts.
+const display = localFont({
+  src: "../assets/fonts/web/BebasNeue-400.woff2",
   weight: "400",
+  style: "normal",
+  variable: "--font-display",
 });
 
-const body = IBM_Plex_Mono({
+const body = localFont({
+  src: [
+    { path: "../assets/fonts/web/IBMPlexMono-400.woff2", weight: "400", style: "normal" },
+    { path: "../assets/fonts/web/IBMPlexMono-500.woff2", weight: "500", style: "normal" },
+  ],
   variable: "--font-body",
-  subsets: ["latin"],
-  weight: ["400", "500"],
 });
 
 export const metadata: Metadata = {

@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { expectRenderedFont } from "./support/rendered-font";
 
 test("elevated-bpm case study lives at its own route", async ({ page }) => {
   await page.goto("/work/elevated-bpm");
@@ -48,7 +49,7 @@ test("case study continues the groovebox identity", async ({ page }) => {
   await page.goto("/work/elevated-bpm");
 
   const heading = page.getByRole("heading", { name: /elevated bpm/i, level: 1 });
-  await expect(heading).toHaveCSS("font-family", /Chakra Petch/);
+  await expectRenderedFont(heading, "Chakra Petch");
   await expect(heading).toHaveCSS("color", "rgb(232, 228, 218)");
 
   const article = page.locator("article.case");
