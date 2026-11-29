@@ -187,6 +187,32 @@ test.describe("motion", () => {
     });
   }
 
+  for (const { label, path } of SURFACES) {
+    test(`${label} fits a narrowed viewport from its first layout under prefers-reduced-motion`, async ({
+      page,
+    }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await page.goto(path);
+      await page.evaluate(() => document.fonts.ready);
+
+      /* Measured inside the resize event, before any frame can finish a
+         transition: a near-zero duration still holds viewport-sized type (the
+         footer wordmark above all) at its old size for that first layout. */
+      const firstLayout = await page.evaluateHandle(() => ({
+        width: new Promise<number>((resolve) => {
+          window.addEventListener(
+            "resize",
+            () => resolve(document.documentElement.scrollWidth),
+            { once: true },
+          );
+        }),
+      }));
+      await page.setViewportSize({ width: 390, height: 900 });
+      expect(await firstLayout.evaluate(({ width }) => width)).toBeLessThanOrEqual(390);
+    });
+  }
+
   test("every wall tile animates only transform and opacity", async ({ page }) => {
     await page.goto("/");
     // Both motion states, so crescendo-only keyframes are covered too.

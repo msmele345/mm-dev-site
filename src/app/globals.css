@@ -284,9 +284,6 @@ body {
   color: var(--project-accent);
   font-size: 0.875rem;
   visibility: hidden;
-  /* Flips instantly. Without this, the global reduced-motion duration turns the
-     default \`transition: all\` into a live visibility transition. */
-  transition: none;
 }
 
 .site-intro__invitation {
@@ -1182,7 +1179,11 @@ body {
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    /* Off, not near-zero: `transition` defaults to `all`, so any non-zero
+       duration here makes every property on every element transition, and
+       viewport-sized type keeps its old size for the first layout after a
+       resize — wide enough to scroll the page sideways. */
+    transition: none !important;
   }
 }
 
