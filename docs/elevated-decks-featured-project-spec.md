@@ -1,6 +1,7 @@
 # Elevated Decks — Featured Project Spec
 
 Status: ready-for-agent
+Amended: [Sound City and Elevated Decks refresh spec](sound-city-and-elevated-decks-refresh-spec.md#elevated-decks--amendments-to-the-2026-12-05-spec) (2026-12-14) replaces the publication gate, the "describe `main`" rule, the result story, the plates, and the wall step. Where the two disagree, the amendment wins.
 Distribution: local Markdown
 Scope: onboarding elevated-decks as a featured project, placed directly after elevated-bpm on the Project wall
 
