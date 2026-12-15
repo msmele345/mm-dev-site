@@ -19,7 +19,7 @@ mini-world in that project's own visual identity —
 - **elevated-bpm** → groovebox faceplate: step-sequencer LEDs, 909-style pads
 - **terminal-one** → trading terminal: scrolling ticker tape, green phosphor numbers
 - **telescope** → star field: twinkling stars, a constellation that draws itself
-- **sound-city** → club flyer: grainy dark poster, neon "TONIGHT" energy
+- **sound-city** → club flyer under a light rig: grainy dark poster beneath a one-point perspective Violet haze truss ceiling, side battens, and converging beams behind "TONIGHT"
 
 Clicking a tile opens a full **case-study page** continuing that identity: in-theme hero,
 problem → build → result story, screenshots/GIFs, stack badges, repo + demo links.
@@ -31,3 +31,7 @@ problem → build → result story, screenshots/GIFs, stack badges, repo + demo 
 - The site chrome must stay neutral so tiles carry the color (see [ADR 0003](0003-ink-black-chrome-electric-lime.md)).
 - Adding a future project means designing it a tile identity — a feature, not a chore.
 - Motion is governed by [ADR 0006](0006-motion-ambient-plus-hover-crescendo.md).
+
+## Amendment — 2026-12-15 (Sound City light rig)
+
+Sound City shipped Light Rig and Light Rig 2, turning its For You home page into a live warehouse room with a one-point perspective truss ceiling, side battens, haze, and moving-head beams. Keeping the tile as a bare club flyer with a 12-bar level meter no longer represented the app. We updated the Sound City tile to a **club flyer under a light rig** — adding a fixed SVG/CSS Violet haze rig in the top fly space, removing the level meter so nothing pulses on a beat, converging the beams behind "TONIGHT" on crescendo, and holding that converge pose under reduced motion — while preserving the flyer typography, amber signal accent (`#ffb000`), and record palette.

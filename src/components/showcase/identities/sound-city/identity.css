@@ -1,5 +1,6 @@
-/* sound-city: club flyer identity (ADR 0002), imported by its Tile and Artwork.
-   Shared tile shell, wall, and motion contract stay in globals.css. */
+/* sound-city: club flyer under a light rig identity (ADR 0002), imported by
+   its Tile and Artwork. Shared tile shell, wall, and motion contract stay in
+   globals.css. */
 
 /* Case study: the hero reuses the tile's visual grammar without carrying
    motion onto a long-form reading surface. */
@@ -41,53 +42,269 @@
   color: var(--case-ink);
 }
 
-.sound-city-tile__poster { position: relative; overflow: hidden; min-height: 17rem; padding: 1rem; background: var(--tile-panel); border: 4px solid var(--tile-accent); }
+/* ── Violet haze light rig tokens (isolated to identity.css) ──
+   Derived from sound-city looks.ts Violet haze look:
+   violet    oklch(0.55 0.25 300) = #8c34e9
+   magenta   oklch(0.60 0.26 330) = #ce1cc7
+   coldWhite oklch(0.95 0.02 250) = #e5f0fc */
+.sound-city-tile {
+  --rig-violet: #8c34e9;
+  --rig-magenta: #ce1cc7;
+  --rig-cold-white: #e5f0fc;
+}
 
-.sound-city-tile__grain { position: absolute; inset: 0; opacity: 0.2; background: repeating-linear-gradient(113deg, transparent 0 8px, color-mix(in srgb, var(--tile-ink) 9%, transparent) 9px 10px); }
+.sound-city-tile__poster {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  min-height: 17rem;
+  padding: clamp(5.15rem, 9.5vw, 6.25rem) 1rem 0.85rem;
+  background: var(--tile-ground);
+  border: 4px solid var(--tile-accent);
+}
 
-.sound-city-tile__stamp { position: relative; margin: 0; color: var(--tile-accent); font-size: 0.62rem; letter-spacing: 0.15em; }
+.sound-city-tile__rig {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
 
-.sound-city-tile__tonight { position: relative; margin: 1.2rem 0 0; color: var(--tile-ink); font-family: var(--font-display), sans-serif; font-size: clamp(5rem, 18vw, 9rem); letter-spacing: -0.03em; line-height: 0.68; transform-origin: left center; }
+/* SVG gradient stops and rig geometry colors (all Violet haze, zero amber) */
+.sound-city-tile__stop-haze-hi { stop-color: var(--rig-magenta); stop-opacity: 0.52; }
+.sound-city-tile__stop-haze-mid { stop-color: var(--rig-magenta); stop-opacity: 0.2; }
+.sound-city-tile__stop-violet-hi { stop-color: var(--rig-violet); stop-opacity: 0.62; }
+.sound-city-tile__stop-violet-mid { stop-color: var(--rig-violet); stop-opacity: 0.26; }
+.sound-city-tile__stop-violet-clear { stop-color: var(--rig-violet); stop-opacity: 0; }
+.sound-city-tile__stop-cold-hi { stop-color: var(--rig-cold-white); stop-opacity: 0.48; }
+.sound-city-tile__stop-ground-clear { stop-color: var(--tile-ground); stop-opacity: 0; }
+.sound-city-tile__stop-ground-mid { stop-color: var(--tile-ground); stop-opacity: 0.42; }
+.sound-city-tile__stop-ground-deep { stop-color: var(--tile-ground); stop-opacity: 0.86; }
+.sound-city-tile__stop-ground-solid { stop-color: var(--tile-ground); stop-opacity: 0.96; }
 
-.sound-city-tile__lineup { position: relative; margin: 1.6rem 0 0; padding-top: 0.65rem; border-top: 4px solid var(--tile-accent); color: var(--tile-ink); font-size: 0.72rem; letter-spacing: 0.16em; line-height: 1.6; }
+.sound-city-tile__spines line { stroke: var(--rig-cold-white); }
+.sound-city-tile__chord { stroke: var(--rig-cold-white); stroke-opacity: 0.52; }
+.sound-city-tile__lattice { stroke: var(--rig-cold-white); stroke-opacity: 0.28; }
+.sound-city-tile__strip { stroke: var(--rig-violet); }
+.sound-city-tile__strip-core { stroke: var(--rig-cold-white); stroke-opacity: 0.58; }
+.sound-city-tile__lens-halo { fill: var(--rig-violet); fill-opacity: 0.28; }
+.sound-city-tile__lens-core { fill: var(--rig-cold-white); fill-opacity: 0.65; }
+.sound-city-tile__head-source { fill: var(--rig-cold-white); fill-opacity: 0.88; }
 
-.sound-city-tile__meter { position: absolute; right: 1rem; bottom: 1rem; display: flex; gap: 0.2rem; align-items: end; height: 3rem; }
+/* Side battens pinned to left/right gutters so they stay framed at every width */
+.sound-city-tile__battens {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  animation: sc-rig-batten-breathe 10s ease-in-out infinite;
+}
 
-.sound-city-tile__meter span { width: 0.18rem; height: var(--bar-height); background: var(--tile-accent); transform-origin: bottom; animation: club-idle 3.6s ease-in-out infinite; animation-delay: calc(var(--bar) * -180ms); }
+.sound-city-tile__batten {
+  position: absolute;
+  top: 0.75rem;
+  bottom: 0.65rem;
+  width: 3px;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--rig-violet) 92%, var(--rig-cold-white) 8%) 0%,
+    color-mix(in srgb, var(--rig-violet) 64%, transparent) 66%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 10px color-mix(in srgb, var(--rig-violet) 80%, transparent),
+    0 0 22px color-mix(in srgb, var(--rig-violet) 42%, transparent);
+}
 
-.tile-motion[data-crescendo="true"] .sound-city-tile__tonight { animation: flyer-crescendo 0.7s ease-in-out infinite; }
+.sound-city-tile__batten--left {
+  left: 0.45rem;
+}
 
-.tile-motion[data-crescendo="true"] .sound-city-tile__meter span { animation-name: club-crescendo; animation-duration: 0.55s; }
+.sound-city-tile__batten--right {
+  right: 0.45rem;
+}
 
-.sound-city-tile__meta { display: grid; gap: 0.75rem; }
+/* Flyer grain and typography */
+.sound-city-tile__grain {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.16;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    113deg,
+    transparent 0 8px,
+    color-mix(in srgb, var(--tile-ink) 9%, transparent) 9px 10px
+  );
+}
 
-.sound-city-tile__meta strong { color: var(--tile-ink); font-family: var(--font-display), sans-serif; font-size: clamp(1.8rem, 5vw, 3.4rem); font-weight: 400; letter-spacing: 0.04em; line-height: 0.9; text-transform: uppercase; text-wrap: balance; }
+.sound-city-tile__flyer {
+  position: relative;
+  z-index: 2;
+}
+
+.sound-city-tile__stamp {
+  margin: 0;
+  color: var(--tile-accent);
+  font-size: 0.62rem;
+  letter-spacing: 0.15em;
+}
+
+.sound-city-tile__tonight {
+  margin: 0.45rem 0 0;
+  color: var(--tile-ink);
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(4.25rem, 12.5vw, 6.5rem);
+  letter-spacing: -0.03em;
+  line-height: 0.72;
+}
+
+.sound-city-tile__lineup {
+  margin: 0.75rem 0 0;
+  padding-top: 0.55rem;
+  border-top: 4px solid var(--tile-accent);
+  color: var(--tile-ink);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  line-height: 1.5;
+}
+
+/* ── Rig motion (ADR 0006 + Sound City rig invariants) ──
+   Motion caps: no strobes or beat pulses, beam rotation <= 12 deg/s,
+   no brightness reversal within 1 s (crescendo start opacities match
+   ambient peaks so entry never dips). Keyframes animate transform and
+   opacity only. Selectors stay <= (0,3,0) so globals.css's (0,4,0)
+   off-screen pause outranks them. */
+.sound-city-tile__haze {
+  transform-box: view-box;
+  transform-origin: 50% 16%;
+  animation: sc-rig-haze-breathe 12s ease-in-out infinite;
+}
+
+.sound-city-tile__pool {
+  transform-box: view-box;
+  opacity: 0.18;
+  animation: sc-rig-pool-idle 14s ease-in-out infinite;
+}
+
+.sound-city-tile__beam {
+  transform-box: view-box;
+  animation: sc-rig-drift var(--beam-duration) ease-in-out var(--beam-delay) infinite;
+}
+
+/* Crescendo: lights come up monotonically and beams converge behind TONIGHT. */
+.tile-motion[data-crescendo="true"] .sound-city-tile__haze {
+  animation: sc-rig-haze-up 1.8s ease-in-out forwards;
+}
+
+.tile-motion[data-crescendo="true"] .sound-city-tile__pool {
+  animation: sc-rig-pool-up 1.8s ease-in-out forwards;
+}
+
+.tile-motion[data-crescendo="true"] .sound-city-tile__battens {
+  animation: sc-rig-batten-up 1.8s ease-in-out forwards;
+}
+
+.tile-motion[data-crescendo="true"] .sound-city-tile__beam {
+  animation: sc-rig-converge 2s ease-in-out forwards;
+}
+
+/* Shared TileMeta typography & palette mapping */
+.sound-city-tile__meta {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.sound-city-tile__meta strong {
+  color: var(--tile-ink);
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(1.8rem, 5vw, 3.4rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 0.9;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
 
 .sound-city-tile__index,
-.sound-city-tile__go { color: var(--tile-accent); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; }
-
-.sound-city-tile__pitch { color: var(--tile-mute); font-size: clamp(0.75rem, 1.2vw, 0.9rem); line-height: 1.6; }
-
-@keyframes club-idle {
-  0%, 100% { transform: scaleY(0.55); opacity: 0.55; }
-  50% { transform: scaleY(1); opacity: 0.9; }
+.sound-city-tile__go {
+  color: var(--tile-accent);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
-@keyframes club-crescendo {
-  0%, 100% { transform: scaleY(0.35); opacity: 0.5; }
-  45% { transform: scaleY(1.25); opacity: 1; }
+.sound-city-tile__pitch {
+  color: var(--tile-mute);
+  font-size: clamp(0.75rem, 1.2vw, 0.9rem);
+  line-height: 1.6;
 }
 
-@keyframes flyer-crescendo {
-  0%, 100% { transform: scaleX(1); opacity: 1; }
-  50% { transform: scaleX(1.025); opacity: 0.82; }
+/* Keyframes: transform and opacity only (verified by polish-and-audit.spec.ts). */
+@keyframes sc-rig-haze-breathe {
+  0%, 100% { transform: scale(1); opacity: 0.44; }
+  50% { transform: scale(1.03); opacity: 0.64; }
 }
 
-/* Static state: deliberate frozen art under reduced motion. */
+@keyframes sc-rig-pool-idle {
+  0%, 100% { transform: scale(0.92); opacity: 0.14; }
+  50% { transform: scale(0.98); opacity: 0.24; }
+}
+
+@keyframes sc-rig-batten-breathe {
+  0%, 100% { transform: scaleY(1); opacity: 0.54; }
+  50% { transform: scaleY(1.01); opacity: 0.72; }
+}
+
+@keyframes sc-rig-drift {
+  0%, 100% { transform: rotate(var(--beam-from)); opacity: 0.38; }
+  50% { transform: rotate(var(--beam-to)); opacity: 0.56; }
+}
+
+@keyframes sc-rig-haze-up {
+  from { transform: scale(1.02); opacity: 0.64; }
+  to { transform: scale(1.05); opacity: 1; }
+}
+
+@keyframes sc-rig-pool-up {
+  from { transform: scale(0.98); opacity: 0.24; }
+  to { transform: scale(1.06); opacity: 0.9; }
+}
+
+@keyframes sc-rig-batten-up {
+  from { transform: scaleY(1.01); opacity: 0.72; }
+  to { transform: scaleY(1.02); opacity: 1; }
+}
+
+@keyframes sc-rig-converge {
+  from { transform: rotate(var(--beam-converge-from)); opacity: 0.56; }
+  to { transform: rotate(0deg); opacity: 1; }
+}
+
+/* Static state: deliberate converge pose, held under reduced motion. */
 @media (prefers-reduced-motion: reduce) {
-  .sound-city-tile__tonight,
-  .sound-city-tile__meter span {
+  .sound-city-tile__haze {
     transform: none;
-    opacity: 1;
+    opacity: 0.88;
+  }
+
+  .sound-city-tile__pool {
+    transform: none;
+    opacity: 0.72;
+  }
+
+  .sound-city-tile__battens {
+    transform: none;
+    opacity: 0.94;
+  }
+
+  .sound-city-tile__beam {
+    transform: rotate(0deg);
+    opacity: 0.94;
   }
 }

@@ -23,7 +23,7 @@ Featured projects:
 - **elevated-bpm** — groovebox
 - **terminal-one** — trading terminal
 - **telescope** — star field
-- **sound-city** — club flyer
+- **sound-city** — club flyer under a light rig
 
 ## Product Principles
 
