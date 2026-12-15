@@ -49,6 +49,25 @@ Working tree at authoring time: clean (`git -C ../sound-city status --short` ret
   - `npx eslint . --ignore-pattern ".claude/worktrees/**"` — passed with 0 errors and 0 warnings (raw `npm run lint` tripped only on an untracked local `.claude/worktrees/musing-mirzakhani-c6c8c0/.next` build directory outside this repo's tracked files)
   - `npm test` — full Playwright suite passed
 
+## Agent inspection (Ticket 02)
+
+- **Operation:** Sound City chameleon tile refresh (`sound-city` remains published and featured in the existing wall order; no `selection.json`, `sound-city.ts`, or shared wall/case-study shell changes).
+- **Changed files:**
+  - `src/components/showcase/identities/sound-city/Tile.tsx` (replaced 12-bar `__meter` with fixed SVG one-point perspective truss ceiling, 6 beam wedges, magenta haze, violet converge pool, and pinned side battens)
+  - `src/components/showcase/identities/sound-city/identity.css` (isolated Violet haze rig tokens `#8c34e9`, `#ce1cc7`, `#e5f0fc`; removed `__meter` and beat/pulse keyframes; added slow ambient drift/breathe, monotonic converge crescendo, and static reduced-motion converge pose)
+  - `tests/sound-city-tile.spec.ts` (added; written red-first before rig implementation)
+  - `tests/remaining-three-tiles.spec.ts` (updated Sound City assertions after removing `__meter` and `flyer-crescendo`)
+  - `CONTEXT.md`, `docs/adr/0002-chameleon-tile-showcase.md`, `docs/GLOSSARY.md` (updated Sound City motif description to "club flyer under a light rig" with ADR amendment rationale)
+  - `docs/verification/showcase-refresh/02/*.png` (390, 768, 1440px wall captures plus ambient, crescendo, and reduced-motion tile captures)
+  - `issues/showcase-refresh/02-sound-city-rig-tile.md` (ticket checklist & verification evidence)
+- **Visual & motion inspection:** Verified 0px horizontal overflow across 390, 768, and 1440px; confirmed beam angular velocities peak at `0.99°/s` (ambient) and `9.48°/s` (crescendo), both under the `12°/s` cap; confirmed monotonic opacity handoffs with zero brightness reversals within `1s`, compositor-only keyframes (`opacity`, `transform`), off-screen pause across all 9 animated rig layers, and held static converge pose under reduced motion.
+- **Commands verified:**
+  - `npm run project -- check sound-city` — passed (`Stage: featured`, all gates `yes`, zero findings)
+  - `npm run typecheck` — passed
+  - `npm run build` — passed (22 static pages)
+  - `npx eslint . --ignore-pattern ".claude/worktrees/**"` — passed (0 errors, 0 warnings)
+  - `npm test` — passed (530 passed, 2 skipped, 0 failed)
+
 ## Owner review
 
 - [ ] Review rewritten Sound City result story (`src/content/projects/authored/sound-city.ts`).

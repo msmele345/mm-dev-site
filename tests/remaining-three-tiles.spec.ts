@@ -115,9 +115,9 @@ test("ambient tiles hand off a single crescendo", async ({ page }) => {
     "animation-name",
     "sky-twinkle",
   );
-  await expect(soundCity.locator(".sound-city-tile__meter span").first()).toHaveCSS(
+  await expect(soundCity.locator("[data-anim]").first()).not.toHaveCSS(
     "animation-name",
-    "club-idle",
+    "none",
   );
 
   await terminal.hover();
@@ -136,10 +136,7 @@ test("ambient tiles hand off a single crescendo", async ({ page }) => {
   await expect(page.locator('.tile-motion[data-crescendo="true"]')).toHaveCount(1);
 
   await soundCity.hover();
-  await expect(soundCity.locator(".sound-city-tile__tonight")).toHaveCSS(
-    "animation-name",
-    "flyer-crescendo",
-  );
+  await expect(soundCity.locator("..")).toHaveAttribute("data-crescendo", "true");
   await expect(page.locator('.tile-motion[data-crescendo="true"]')).toHaveCount(1);
 });
 
@@ -207,10 +204,10 @@ test("tap-and-hold owns the mobile crescendo and off-screen motion pauses", asyn
 
   const motion = page.locator('[data-tile-slug="sound-city"]');
   const tile = page.getByRole("region", { name: "Project wall" }).getByRole("link", { name: /sound city/i });
-  const meter = tile.locator(".sound-city-tile__meter span").first();
+  const animated = tile.locator("[data-anim]").first();
   await motion.scrollIntoViewIfNeeded();
   await expect(motion).toHaveAttribute("data-in-view", "true");
-  await expect(meter).toHaveCSS("animation-play-state", "running");
+  await expect(animated).toHaveCSS("animation-play-state", "running");
 
   await tile.dispatchEvent("pointerdown", { pointerType: "touch" });
   await expect(motion).toHaveAttribute("data-crescendo", "true");
@@ -219,5 +216,5 @@ test("tap-and-hold owns the mobile crescendo and off-screen motion pauses", asyn
 
   await page.evaluate(() => window.scrollTo(0, 0));
   await expect(motion).toHaveAttribute("data-in-view", "false");
-  await expect(meter).toHaveCSS("animation-play-state", "paused");
+  await expect(animated).toHaveCSS("animation-play-state", "paused");
 });
