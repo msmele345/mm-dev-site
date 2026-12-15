@@ -32,7 +32,7 @@ export const soundCity = {
     {
       kind: "result",
       heading: "Discovery with receipts",
-      body: "Visitors get a dense feed of upcoming events, with recommendations tuned to the taste they set in their browser, no account needed. Each event shows its source link and when it was last verified, and venues come with notes on sound, crowd, and room size. The look borrows from Chicago warehouse clubs, so it feels local rather than generic.",
+      body: "Visitors get a dense feed of upcoming events, with recommendations tuned to the taste they set in their browser, no account needed. Each event shows its source link and when it was last verified, and venues come with notes on sound, crowd, and room size. Behind the For You page runs a live warehouse room that cycles slowly through six color looks, so everyone sees the same show at the same moment. A Lights button turns it off, and the listings stay just as readable.",
     },
   ],
   screenshots: [
@@ -42,9 +42,9 @@ export const soundCity = {
       caption: "The review queue and its source trail.",
     },
     {
-      src: "/projects/sound-city/events.svg",
-      alt: "Tonight listing for Chicago with Smartbar at 23:00 and Podlasie Club at 22:00, both source verified.",
-      caption: "The Chicago event finder.",
+      src: "/projects/sound-city/rig.svg",
+      alt: "For You page under the Violet haze light rig: a one-point perspective truss ceiling with violet beams converging behind the SOUND CITY wordmark and magenta haze, above readable Chicago listings for Smartbar at 23:00 and Podlasie Club at 22:00, both source verified.",
+      caption: "For You under the rig.",
     },
   ],
   links: {
