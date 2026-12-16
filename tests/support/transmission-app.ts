@@ -59,7 +59,7 @@ export async function serveTransmissionApp(dir: string, port: number): Promise<C
   for (let attempt = 0; attempt < 120; attempt++) {
     if (child.exitCode !== null) throw new Error(output);
     try {
-      if ((await fetch(`http://127.0.0.1:${port}/`)).ok) return child;
+      if ((await fetch(`http://127.0.0.1:${port}/`, { signal: AbortSignal.timeout(5_000) })).ok) return child;
     } catch { /* Wait for the production server. */ }
     await new Promise((resolve) => setTimeout(resolve, 250));
   }
