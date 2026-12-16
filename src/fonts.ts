@@ -8,7 +8,7 @@ import localFont from "next/font/local";
  * sharing one would preload these identity faces on every page.
  */
 
-// Display face for groovebox-identity surfaces (elevated-bpm tile + case study).
+// Display face for hardware-identity surfaces (elevated-bpm, elevated-decks).
 export const grooveDisplay = localFont({
   src: [
     { path: "./assets/fonts/web/ChakraPetch-400.woff2", weight: "400", style: "normal" },

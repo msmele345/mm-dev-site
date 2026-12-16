@@ -1,11 +1,439 @@
-/* onboarding:unfinished */
-.onboarding-elevated-decks-tile__art { display: grid; min-height: 17rem; place-items: center; background: #171717; color: #fff; border: 1px dashed #fff; }
-.onboarding-elevated-decks-tile__art [data-anim] { animation: onboarding-elevated-decks-starter-pulse 4s ease-in-out infinite; }
-.tile-motion[data-crescendo="true"] .onboarding-elevated-decks-tile__art [data-anim] { animation-duration: 1s; }
-.onboarding-elevated-decks-tile__meta { display: grid; gap: 0.75rem; }
-.onboarding-elevated-decks-tile__meta strong { color: #fff; font-family: var(--font-display), sans-serif; font-size: clamp(1.8rem, 5vw, 3.4rem); line-height: 0.9; }
-.onboarding-elevated-decks-tile__index, .onboarding-elevated-decks-tile__go { color: #fff; }
-.onboarding-elevated-decks-tile__pitch { color: #ddd; }
-.onboarding-elevated-decks-artwork { display: grid; place-items: center; background: #171717; color: #fff; }
-@keyframes onboarding-elevated-decks-starter-pulse { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .onboarding-elevated-decks-tile__art [data-anim] { opacity: 1; } }
+/* elevated-decks: brushed-steel two-deck DJ booth identity (ADR 0002),
+   imported by its Tile and Artwork. Shared tile shell, wall, and motion
+   contract stay in globals.css. Deck A amber lives here, not in the record
+   palette; Deck B cyan (#2ee6ff) is the record's accent. */
+
+/* ── Case study hero artwork (static, zero motion on long-form prose) ── */
+.case-motif--elevated-decks {
+  width: min(100%, 44rem);
+  min-height: 0;
+  padding: 0;
+  background: var(--case-ground);
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 10px;
+  box-shadow: 0 18px 40px rgb(0 0 0 / 48%);
+}
+
+.elevated-decks-case__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.elevated-decks-case__mono {
+  font-family: var(--font-body), monospace;
+}
+
+.elevated-decks-case__display {
+  font-family: var(--font-groove), var(--font-display), sans-serif;
+}
+
+/* ── Chameleon tile + motion contract (ADR 0006) ──
+   Identity-local tokens: Deck A amber and tiny green status LED stay scoped
+   here; ground/panel/ink/mute/accent come from tilePaletteStyle(). */
+.elevated-decks-tile {
+  --ed-amber: #ff9d2e;
+  --ed-led: #4dff6a;
+  font-family: var(--font-body), monospace;
+}
+
+.elevated-decks-tile__stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 8%);
+  border-radius: 10px;
+  background: var(--tile-ground);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 8%),
+    0 18px 40px rgb(0 0 0 / 45%);
+}
+
+.elevated-decks-tile__booth-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.elevated-decks-tile__svg-mono {
+  font-family: var(--font-body), monospace;
+}
+
+.elevated-decks-tile__svg-display {
+  font-family: var(--font-groove), var(--font-display), sans-serif;
+}
+
+/* ── Identity-scoped deck colors & hardware surfaces ── */
+.elevated-decks-tile__status-led { fill: var(--ed-led); }
+.elevated-decks-tile__accent--a { fill: var(--ed-amber); }
+.elevated-decks-tile__accent--b { fill: var(--tile-accent); }
+.elevated-decks-tile__stroke--a { stroke: var(--ed-amber); }
+.elevated-decks-tile__stroke--b { stroke: var(--tile-accent); }
+
+.elevated-decks-tile__stop-amber-hi { stop-color: var(--ed-amber); stop-opacity: 0.46; }
+.elevated-decks-tile__stop-amber-mid { stop-color: var(--ed-amber); stop-opacity: 0.14; }
+.elevated-decks-tile__stop-amber-bar-hi { stop-color: var(--ed-amber); stop-opacity: 0.95; }
+.elevated-decks-tile__stop-amber-bar-lo { stop-color: var(--ed-amber); stop-opacity: 0.35; }
+.elevated-decks-tile__stop-amber-solid { stop-color: var(--ed-amber); }
+
+.elevated-decks-tile__stop-cyan-hi { stop-color: var(--tile-accent); stop-opacity: 0.48; }
+.elevated-decks-tile__stop-cyan-mid { stop-color: var(--tile-accent); stop-opacity: 0.16; }
+.elevated-decks-tile__stop-cyan-bar-lo { stop-color: var(--tile-accent); stop-opacity: 0.35; }
+.elevated-decks-tile__stop-cyan-bar-hi { stop-color: var(--tile-accent); stop-opacity: 0.95; }
+.elevated-decks-tile__stop-cyan-solid { stop-color: var(--tile-accent); }
+
+.elevated-decks-tile__phrase-slot {
+  fill: #22252a;
+  stroke: #2d3137;
+  stroke-opacity: 0.9;
+  stroke-width: 0.75;
+}
+
+.elevated-decks-tile__peak-a {
+  fill: var(--ed-amber);
+  fill-opacity: 0.28;
+  stroke: var(--ed-amber);
+  stroke-opacity: 0.7;
+  stroke-width: 0.75;
+}
+
+.elevated-decks-tile__peak-b {
+  fill: var(--tile-accent);
+  fill-opacity: 0.34;
+  stroke: var(--tile-accent);
+  stroke-width: 0.9;
+  opacity: 0.42;
+}
+
+.elevated-decks-tile__platter-dash {
+  fill: none;
+  stroke-width: 1.2;
+  stroke-dasharray: 10 6;
+}
+
+.elevated-decks-tile__platter-dash--a {
+  stroke: var(--ed-amber);
+  stroke-opacity: 0.28;
+}
+
+.elevated-decks-tile__platter-dash--b {
+  stroke: var(--tile-accent);
+  stroke-opacity: 0.3;
+}
+
+.elevated-decks-tile__beat-ring {
+  fill: none;
+  stroke-width: 2.2;
+  opacity: 0.52;
+}
+
+.elevated-decks-tile__beat-ring--a { stroke: var(--ed-amber); }
+.elevated-decks-tile__beat-ring--b { stroke: var(--tile-accent); }
+
+.elevated-decks-tile__knob-ring {
+  fill: #22252a;
+  stroke-width: 1.2;
+  stroke-opacity: 0.65;
+}
+
+.elevated-decks-tile__knob-ring--a { stroke: var(--ed-amber); }
+.elevated-decks-tile__knob-ring--b { stroke: var(--tile-accent); }
+
+/* ── Ambient state: slow phrase playheads, breathing level meters, faint room glow.
+   Crescendo controls (crossfader, bass swap, beat-phase lock) hold poised at rest.
+   All animated selectors stay <= (0,3,0) so globals.css's (0,4,0) off-screen
+   pause rule always outranks them. Keyframes animate transform and opacity only. */
+.elevated-decks-tile__room-amber {
+  animation: ed-room-amber-idle 10s ease-in-out infinite;
+}
+
+.elevated-decks-tile__room-cyan {
+  transform-box: fill-box;
+  transform-origin: 88% 48%;
+  animation: ed-room-cyan-idle 10s ease-in-out infinite;
+}
+
+.elevated-decks-tile__playhead-a {
+  animation: ed-playhead-a-idle 14s linear infinite;
+}
+
+.elevated-decks-tile__playhead-b {
+  animation: ed-playhead-b-idle 14s linear infinite;
+}
+
+.elevated-decks-tile__meter-a {
+  animation: ed-meter-a-idle 4.8s ease-in-out infinite;
+}
+
+.elevated-decks-tile__meter-b {
+  animation: ed-meter-b-idle 5.4s ease-in-out infinite;
+}
+
+/* Poised rest positions for crescendo-only transition controls */
+.elevated-decks-tile__xfader-cap {
+  transform: translateX(-22px);
+}
+
+.elevated-decks-tile__low-a-needle {
+  transform: rotate(0deg);
+}
+
+.elevated-decks-tile__low-a-cut {
+  opacity: 0.1;
+}
+
+.elevated-decks-tile__low-b-needle {
+  transform: rotate(-120deg);
+}
+
+.elevated-decks-tile__low-b-open {
+  opacity: 0.22;
+}
+
+/* ── Crescendo state: a transition handing the mix from Deck A to Deck B ── */
+.tile-motion[data-crescendo="true"] .elevated-decks-tile__room-amber {
+  animation: ed-room-amber-out 2.2s ease-out forwards;
+}
+
+.tile-motion[data-crescendo="true"] .elevated-decks-tile__room-cyan {
+  animation: ed-room-cyan-in 2.2s ease-out forwards;
+}
+
+.tile-motion[data-crescendo="true"] .elevated-decks-tile__playhead-a {
+  animation: ed-playhead-a-mix 9s linear infinite;
+}
+
+.tile-motion[data-crescendo="true"] .elevated-decks-tile__playhead-b {
+  animation: ed-playhead-b-mix 2.2s ease-out forwards;
+}
+
+.tile-motion[data-crescendo="true"] .elevated-decks-tile__peak-b {
+  animation: ed-peak-b-in 2.2s ease-out forwards;
+}
+
+.tile-motion[data-crescendo="true"] .elevated-decks-tile__xfader-cap {
+  animation: ed-xfader-handoff 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.tile-motion[data-crescendo="true"] .elevated-decks-tile__low-a-needle {
+  animation: ed-low-a-drop 2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.tile-motion[data-crescendo="true"] .elevated-decks-tile__low-a-cut {
+  animation: ed-low-a-cut-in 2s ease-out forwards;
+}
+
+.tile-motion[data-crescendo="true"] .elevated-decks-tile__low-b-needle {
+  animation: ed-low-b-open 2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.tile-motion[data-crescendo="true"] .elevated-decks-tile__low-b-open {
+  animation: ed-low-b-halo-in 2s ease-out forwards;
+}
+
+.tile-motion[data-crescendo="true"] .elevated-decks-tile__meter-a {
+  animation: ed-meter-a-handoff 2.2s ease-out forwards;
+}
+
+.tile-motion[data-crescendo="true"] .elevated-decks-tile__meter-b {
+  animation: ed-meter-b-handoff 2.2s ease-out forwards;
+}
+
+.tile-motion[data-crescendo="true"] .elevated-decks-tile__beat-ring {
+  animation: ed-beat-lock 0.94s ease-in-out infinite;
+}
+
+/* ── Shared TileMeta typography & palette mapping ── */
+.elevated-decks-tile__meta {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+}
+
+.elevated-decks-tile__meta strong {
+  color: var(--tile-ink);
+  font-family: var(--font-groove), var(--font-display), sans-serif;
+  font-size: clamp(1.75rem, 4.4vw, 2.75rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 0.94;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.elevated-decks-tile__index,
+.elevated-decks-tile__go {
+  color: var(--tile-accent);
+  font-family: var(--font-body), monospace;
+  font-size: clamp(0.625rem, 0.9vw, 0.75rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.elevated-decks-tile__pitch {
+  max-width: 36rem;
+  color: var(--tile-mute);
+  font-family: var(--font-body), monospace;
+  font-size: clamp(0.8125rem, 1.25vw, 0.9375rem);
+  line-height: 1.6;
+}
+
+/* ── Keyframes: transform and opacity only (compositor contract) ── */
+@keyframes ed-room-amber-idle {
+  0%, 100% { opacity: 0.52; }
+  50% { opacity: 0.74; }
+}
+
+@keyframes ed-room-cyan-idle {
+  0%, 100% { opacity: 0.24; }
+  50% { opacity: 0.42; }
+}
+
+@keyframes ed-room-amber-out {
+  from { opacity: 0.72; }
+  to { opacity: 0.24; }
+}
+
+@keyframes ed-room-cyan-in {
+  from { opacity: 0.42; transform: scale(1); }
+  to { opacity: 0.96; transform: scale(1.03); }
+}
+
+@keyframes ed-playhead-a-idle {
+  from { transform: translateX(0); }
+  to { transform: translateX(26px); }
+}
+
+@keyframes ed-playhead-a-mix {
+  from { transform: translateX(10px); }
+  to { transform: translateX(36px); }
+}
+
+@keyframes ed-playhead-b-idle {
+  from { transform: translateX(0); }
+  to { transform: translateX(20px); }
+}
+
+@keyframes ed-playhead-b-mix {
+  from { transform: translateX(8px); }
+  to { transform: translateX(27px); }
+}
+
+@keyframes ed-peak-b-in {
+  from { opacity: 0.42; }
+  to { opacity: 1; }
+}
+
+@keyframes ed-xfader-handoff {
+  from { transform: translateX(-22px); }
+  to { transform: translateX(22px); }
+}
+
+@keyframes ed-low-a-drop {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-125deg); }
+}
+
+@keyframes ed-low-a-cut-in {
+  from { opacity: 0.1; }
+  to { opacity: 0.95; }
+}
+
+@keyframes ed-low-b-open {
+  from { transform: rotate(-120deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes ed-low-b-halo-in {
+  from { opacity: 0.22; }
+  to { opacity: 1; }
+}
+
+@keyframes ed-meter-a-idle {
+  0%, 100% { transform: scaleY(0.68); }
+  50% { transform: scaleY(0.86); }
+}
+
+@keyframes ed-meter-b-idle {
+  0%, 100% { transform: scaleY(0.32); }
+  50% { transform: scaleY(0.48); }
+}
+
+@keyframes ed-meter-a-handoff {
+  from { transform: scaleY(0.84); }
+  to { transform: scaleY(0.34); }
+}
+
+@keyframes ed-meter-b-handoff {
+  from { transform: scaleY(0.42); }
+  to { transform: scaleY(0.92); }
+}
+
+@keyframes ed-beat-lock {
+  0%, 100% { opacity: 0.48; transform: scale(0.92); }
+  35% { opacity: 1; transform: scale(1.18); }
+}
+
+/* ── Static state: composed mid-transition booth under reduced motion ──
+   Both decks lit, crossfader just past centre toward B, Deck B entering Peak,
+   bass swap underway, room glow shifted toward cyan. */
+@media (prefers-reduced-motion: reduce) {
+  .elevated-decks-tile__room-amber {
+    opacity: 0.44;
+    transform: none;
+  }
+
+  .elevated-decks-tile__room-cyan {
+    opacity: 0.78;
+    transform: none;
+  }
+
+  .elevated-decks-tile__playhead-a {
+    transform: translateX(18px);
+    opacity: 1;
+  }
+
+  .elevated-decks-tile__playhead-b {
+    transform: translateX(25px);
+    opacity: 1;
+  }
+
+  .elevated-decks-tile__peak-b {
+    opacity: 0.92;
+  }
+
+  .elevated-decks-tile__xfader-cap {
+    transform: translateX(9px);
+    opacity: 1;
+  }
+
+  .elevated-decks-tile__low-a-needle {
+    transform: rotate(-84deg);
+  }
+
+  .elevated-decks-tile__low-a-cut {
+    opacity: 0.76;
+  }
+
+  .elevated-decks-tile__low-b-needle {
+    transform: rotate(-10deg);
+  }
+
+  .elevated-decks-tile__low-b-open {
+    opacity: 0.94;
+  }
+
+  .elevated-decks-tile__meter-a {
+    transform: scaleY(0.58);
+  }
+
+  .elevated-decks-tile__meter-b {
+    transform: scaleY(0.78);
+  }
+
+  .elevated-decks-tile__beat-ring {
+    transform: scale(1.04);
+    opacity: 0.92;
+  }
+}
