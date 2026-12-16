@@ -14,6 +14,7 @@ Ticket 03 waits for the owner's Elevated Decks production URL.
 | [04 — Elevated Decks booth tile and artwork](04-elevated-decks-booth-tile.md) | `feat/elevated-decks-onboarding` | 03 |
 | [05 — Publish and feature Elevated Decks](05-elevated-decks-publish-and-feature.md) | `feat/elevated-decks-onboarding` | 04 |
 | [06 — Blog drafts for both apps](06-blog-drafts.md) | `docs/showcase-blog-drafts` | 01, 03 |
+| [07 — Groovebox tile uses the shared tile meta](07-groovebox-shared-tile-meta.md) | `feat/groovebox-shared-tile-meta` | None |
 
 Follow the [project update guide](../../docs/project-update-guide.md), the TDD
 cadence, and the feature-branch workflow. Record verification evidence in the ticket
