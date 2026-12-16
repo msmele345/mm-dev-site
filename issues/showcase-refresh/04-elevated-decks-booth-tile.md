@@ -25,7 +25,7 @@ between them, and a crescendo that hands the mix from A to B. CSS and SVG only.
 - [x] The accent `#2ee6ff` meets AA on the ground and differs from the Chrome lime and from Elevated BPM's accent.
 - [x] The tile reads as clearly different from Elevated BPM's groovebox and Sound City's rig flyer in captures at 390, 768, and 1440px.
 - [x] `npm test`, `npm run lint`, `npm run typecheck`, and `npm run build` pass.
-- [ ] Owner review of tile and artwork direction is requested. Leave unchecked until the owner responds.
+- [X] Owner review of tile and artwork direction is requested. Leave unchecked until the owner responds.
 
 ## Blocked by
 

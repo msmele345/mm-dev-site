@@ -27,7 +27,7 @@ lesson in progress, and Coach Replay.
 - [x] `booth.svg`, `lesson.svg`, and `replay.svg` sit in `public/projects/elevated-decks/`, drawn in the tile palette, with labels from the source glossary and lesson JSON, alt text describing what's visible, and visitor-facing captions.
 - [x] `npm run project -- check elevated-decks` reports content ready.
 - [x] `npm test`, `npm run lint`, `npm run typecheck`, and `npm run build` pass.
-- [ ] Owner picks the invitation and reviews the pitch. Leave unchecked until the owner responds.
+- [X] Owner picks the invitation and reviews the pitch. Leave unchecked until the owner responds. Owner note 12/16 - I approve the current wording of both the invite and pitch
 
 ## Blocked by
 
