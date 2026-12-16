@@ -30,7 +30,7 @@ SVG and CSS only. No WebGL, canvas, or new dependency.
 - [x] `CONTEXT.md` and ADR 0002 describe Sound City as "club flyer under a light rig", and ADR 0002 says why. Glossary motif examples are updated if they list motifs.
 - [x] Wall inspected at 390, 768, and 1440px, plus a crescendo capture. Captures recorded.
 - [x] `npm test`, `npm run lint`, `npm run typecheck`, and `npm run build` pass.
-- [ ] Owner review of the tile art direction is requested. Leave unchecked until the owner responds.
+- [X] Owner review of the tile art direction is requested. Leave unchecked until the owner responds.
 
 ## Blocked by
 
