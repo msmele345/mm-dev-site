@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">Hold the Phase lesson in progress with Ear Mode active</title>
+  <desc id="desc">The Techno Mixing curriculum bar and active Hold the Phase lesson card showing Ear Mode active and a Phase locked 11/16 bars progress chip above Deck A and Deck B, where both live Pitched BPM wells are masked as dashes and Deck B Nudge and Pitch controls carry amber spotlight outlines.</desc>
+  <defs>
+    <linearGradient id="strip-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#26292d"/>
+      <stop offset="100%" stop-color="#1a1c1f"/>
+    </linearGradient>
+    <linearGradient id="panel-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#23262b"/>
+      <stop offset="12%" stop-color="#1a1c1f"/>
+      <stop offset="100%" stop-color="#141619"/>
+    </linearGradient>
+    <linearGradient id="key-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#383c41"/>
+      <stop offset="50%" stop-color="#2e3236"/>
+      <stop offset="100%" stop-color="#232629"/>
+    </linearGradient>
+  </defs>
+
+  <g font-family="monospace">
+    <rect width="960" height="540" fill="#0c0d0f"/>
+
+    <!-- Top Curriculum Line -->
+    <g transform="translate(36 22)">
+      <rect width="888" height="38" rx="8" fill="url(#strip-grad)" stroke="#26292d"/>
+      <!-- Arc switcher -->
+      <rect x="12" y="7" width="154" height="24" rx="5" fill="#0d0f10" stroke="#2e3236"/>
+      <text x="22" y="23" fill="#e8e4da" font-size="11.5">Techno Mixing ▾</text>
+      <!-- Meter -->
+      <rect x="176" y="7" width="44" height="24" rx="5" fill="#0d0f10" stroke="#26292d"/>
+      <text x="198" y="23" text-anchor="middle" fill="#4dff6a" font-size="11.5" font-weight="700">2/8</text>
+      <text x="234" y="23" fill="#b8b2a4" font-size="12">Hold the Phase</text>
+      <!-- Gym & Path buttons -->
+      <rect x="748" y="7" width="54" height="24" rx="5" fill="url(#key-grad)" stroke="#2e3236"/>
+      <text x="775" y="23" text-anchor="middle" fill="#b8b2a4" font-size="11">Gym</text>
+      <rect x="810" y="7" width="66" height="24" rx="5" fill="url(#key-grad)" stroke="#2e3236"/>
+      <text x="843" y="23" text-anchor="middle" fill="#e8e4da" font-size="11">Path ▸</text>
+    </g>
+
+    <!-- Active Lesson Card -->
+    <g transform="translate(36 72)">
+      <rect width="888" height="162" rx="12" fill="url(#panel-grad)" stroke="#2e3236"/>
+      <rect x="1" y="1" width="886" height="3" rx="2" fill="#ffbe3b" opacity="0.8"/>
+
+      <text x="24" y="40" fill="#e8e4da" font-family="sans-serif" font-size="23" font-weight="800">Hold the Phase</text>
+      <!-- Ear Mode Active badge -->
+      <rect x="208" y="20" width="132" height="24" rx="5" fill="#2a2214" stroke="#ffbe3b" stroke-opacity="0.8"/>
+      <circle cx="222" cy="32" r="3.5" fill="#ffbe3b"/>
+      <text x="232" y="36" fill="#ffbe3b" font-size="11" font-weight="700">Ear Mode active</text>
+
+      <!-- Actions -->
+      <rect x="652" y="18" width="112" height="28" rx="6" fill="url(#key-grad)" stroke="#ffbe3b" stroke-opacity="0.65"/>
+      <text x="708" y="36" text-anchor="middle" fill="#e8e4da" font-size="11.5" font-weight="700">Set up drill</text>
+
+      <rect x="772" y="18" width="70" height="28" rx="6" fill="url(#key-grad)" stroke="#2e3236"/>
+      <text x="807" y="36" text-anchor="middle" fill="#b8b2a4" font-size="11.5">Show me</text>
+
+      <rect x="850" y="18" width="24" height="28" rx="6" fill="url(#key-grad)" stroke="#2e3236"/>
+      <text x="862" y="36" text-anchor="middle" fill="#8b8578" font-size="12">✕</text>
+
+      <!-- Exact intro copy from hold-the-phase.json -->
+      <text x="24" y="72" fill="#e8e4da" font-family="sans-serif" font-size="14.5">Keep both kicks locked within ±35 ms for 16 bars in a row. When they drift apart,</text>
+      <text x="24" y="94" fill="#e8e4da" font-family="sans-serif" font-size="14.5">Nudge Deck B back into place, then fine-tune its Pitch so it stays there.</text>
+
+      <!-- Progress Chip + Visual Bar Counter -->
+      <g transform="translate(24 114)">
+        <rect width="236" height="32" rx="6" fill="#0d0f10" stroke="#4dff6a" stroke-opacity="0.65"/>
+        <circle cx="16" cy="16" r="4" fill="#4dff6a"/>
+        <text x="28" y="20" fill="#e8e4da" font-size="12" font-weight="700">Phase locked 11/16 bars</text>
+
+        <!-- 16-bar streak pips -->
+        <g transform="translate(256 6)">
+          <rect x="0" width="26" height="20" rx="3" fill="#4dff6a" fill-opacity="0.8"/>
+          <rect x="31" width="26" height="20" rx="3" fill="#4dff6a" fill-opacity="0.8"/>
+          <rect x="62" width="26" height="20" rx="3" fill="#4dff6a" fill-opacity="0.8"/>
+          <rect x="93" width="26" height="20" rx="3" fill="#4dff6a" fill-opacity="0.8"/>
+          <rect x="124" width="26" height="20" rx="3" fill="#4dff6a" fill-opacity="0.8"/>
+          <rect x="155" width="26" height="20" rx="3" fill="#4dff6a" fill-opacity="0.8"/>
+          <rect x="186" width="26" height="20" rx="3" fill="#4dff6a" fill-opacity="0.8"/>
+          <rect x="217" width="26" height="20" rx="3" fill="#4dff6a" fill-opacity="0.8"/>
+          <rect x="248" width="26" height="20" rx="3" fill="#4dff6a" fill-opacity="0.8"/>
+          <rect x="279" width="26" height="20" rx="3" fill="#4dff6a" fill-opacity="0.8"/>
+          <rect x="310" width="26" height="20" rx="3" fill="#4dff6a"/>
+          <rect x="341" width="26" height="20" rx="3" fill="#23262b" stroke="#2e3236"/>
+          <rect x="372" width="26" height="20" rx="3" fill="#23262b" stroke="#2e3236"/>
+          <rect x="403" width="26" height="20" rx="3" fill="#23262b" stroke="#2e3236"/>
+          <rect x="434" width="26" height="20" rx="3" fill="#23262b" stroke="#2e3236"/>
+          <rect x="465" width="26" height="20" rx="3" fill="#23262b" stroke="#2e3236"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- Bottom Comparison: Deck A vs Deck B under Ear Mode + Spotlights -->
+    <!-- Deck A Card -->
+    <g transform="translate(36 250)">
+      <rect width="432" height="266" rx="12" fill="url(#panel-grad)" stroke="#2e3236"/>
+      <rect x="1" y="1" width="430" height="3" rx="2" fill="#ff9d2e" opacity="0.75"/>
+      <text x="20" y="30" fill="#ff9d2e" font-size="12" font-weight="700" letter-spacing="1.8">DECK A · DK-A</text>
+      <text x="412" y="30" text-anchor="end" fill="#e8e4da" font-family="sans-serif" font-size="16" font-weight="700">Hypnotic 909</text>
+
+      <!-- Readouts with Masked Pitched BPM -->
+      <g transform="translate(20 48)">
+        <rect width="124" height="58" rx="6" fill="#0d0f10" stroke="#26292d"/>
+        <text x="62" y="19" text-anchor="middle" fill="#8b8578" font-size="10">Base BPM</text>
+        <text x="62" y="44" text-anchor="middle" fill="#e8e4da" font-size="17" font-weight="700">128.00</text>
+
+        <rect x="134" width="124" height="58" rx="6" fill="#0d0f10" stroke="#26292d"/>
+        <text x="196" y="19" text-anchor="middle" fill="#8b8578" font-size="10">Pitch</text>
+        <text x="196" y="44" text-anchor="middle" fill="#ff9d2e" font-size="17" font-weight="700">+0.00%</text>
+
+        <rect x="268" width="124" height="58" rx="6" fill="#0d0f10" stroke="#ffbe3b" stroke-opacity="0.55"/>
+        <text x="330" y="19" text-anchor="middle" fill="#8b8578" font-size="10">Pitched BPM</text>
+        <text x="330" y="44" text-anchor="middle" fill="#b8b2a4" font-size="19" font-weight="700" letter-spacing="2">— —</text>
+      </g>
+
+      <!-- Phrase + Transport Summary -->
+      <g transform="translate(20 122)">
+        <rect width="392" height="44" rx="6" fill="#0d0f10" stroke="#26292d"/>
+        <text x="16" y="27" fill="#ff9d2e" font-size="12" font-weight="700">Intro · Bar 12 · Beat 3</text>
+        <rect x="270" y="12" width="106" height="20" rx="4" fill="#172419" stroke="#4dff6a" stroke-opacity="0.55"/>
+        <circle cx="283" cy="22" r="3.5" fill="#4dff6a"/>
+        <text x="294" y="26" fill="#4dff6a" font-size="10.5" font-weight="700">PLAYING</text>
+      </g>
+
+      <!-- Controls (unspotlit) -->
+      <g transform="translate(20 182)">
+        <rect width="120" height="54" rx="6" fill="url(#key-grad)" stroke="#2e3236"/>
+        <text x="60" y="33" text-anchor="middle" fill="#8b8578" font-size="15">Nudge −</text>
+        <rect x="130" width="120" height="54" rx="6" fill="url(#key-grad)" stroke="#2e3236"/>
+        <text x="190" y="33" text-anchor="middle" fill="#8b8578" font-size="15">Nudge +</text>
+        <rect x="264" width="128" height="54" rx="6" fill="#131518" stroke="#26292d"/>
+        <text x="328" y="32" text-anchor="middle" fill="#8b8578" font-size="12">Pitch 0.00%</text>
+      </g>
+    </g>
+
+    <!-- Deck B Card (Spotlit Nudge + Pitch per hold-the-phase.json) -->
+    <g transform="translate(492 250)">
+      <rect width="432" height="266" rx="12" fill="url(#panel-grad)" stroke="#2e3236"/>
+      <rect x="1" y="1" width="430" height="3" rx="2" fill="#2ee6ff" opacity="0.75"/>
+      <text x="20" y="30" fill="#2ee6ff" font-size="12" font-weight="700" letter-spacing="1.8">DECK B · DK-B</text>
+      <text x="412" y="30" text-anchor="end" fill="#e8e4da" font-family="sans-serif" font-size="16" font-weight="700">Acid Runner</text>
+
+      <!-- Readouts with Masked Pitched BPM -->
+      <g transform="translate(20 48)">
+        <rect width="124" height="58" rx="6" fill="#0d0f10" stroke="#26292d"/>
+        <text x="62" y="19" text-anchor="middle" fill="#8b8578" font-size="10">Base BPM</text>
+        <text x="62" y="44" text-anchor="middle" fill="#e8e4da" font-size="17" font-weight="700">130.00</text>
+
+        <rect x="134" width="124" height="58" rx="6" fill="#0d0f10" stroke="#26292d"/>
+        <text x="196" y="19" text-anchor="middle" fill="#8b8578" font-size="10">Pitch</text>
+        <text x="196" y="44" text-anchor="middle" fill="#2ee6ff" font-size="17" font-weight="700">-1.54%</text>
+
+        <rect x="268" width="124" height="58" rx="6" fill="#0d0f10" stroke="#ffbe3b" stroke-opacity="0.75"/>
+        <text x="330" y="19" text-anchor="middle" fill="#ffbe3b" font-size="10">Pitched BPM</text>
+        <text x="330" y="44" text-anchor="middle" fill="#e8e4da" font-size="19" font-weight="700" letter-spacing="2">— —</text>
+      </g>
+
+      <!-- Phrase + Transport Summary -->
+      <g transform="translate(20 122)">
+        <rect width="392" height="44" rx="6" fill="#0d0f10" stroke="#26292d"/>
+        <text x="16" y="27" fill="#2ee6ff" font-size="12" font-weight="700">Intro · Bar 12 · Beat 3</text>
+        <rect x="270" y="12" width="106" height="20" rx="4" fill="#172419" stroke="#4dff6a" stroke-opacity="0.55"/>
+        <circle cx="283" cy="22" r="3.5" fill="#4dff6a"/>
+        <text x="294" y="26" fill="#4dff6a" font-size="10.5" font-weight="700">PLAYING</text>
+      </g>
+
+      <!-- Spotlit Controls: deckB:nudge & deckB:pitch -->
+      <g transform="translate(20 178)">
+        <!-- Nudge spotlight frame -->
+        <rect x="-4" y="-4" width="258" height="68" rx="9" fill="none" stroke="#ffbe3b" stroke-width="2"/>
+        <rect width="120" height="60" rx="6" fill="url(#key-grad)" stroke="#ffbe3b" stroke-opacity="0.6"/>
+        <text x="60" y="36" text-anchor="middle" fill="#e8e4da" font-size="15" font-weight="700">Nudge −</text>
+        <rect x="130" width="120" height="60" rx="6" fill="url(#key-grad)" stroke="#ffbe3b" stroke-opacity="0.6"/>
+        <text x="190" y="36" text-anchor="middle" fill="#e8e4da" font-size="15" font-weight="700">Nudge +</text>
+
+        <!-- Pitch spotlight frame -->
+        <rect x="262" y="-4" width="134" height="68" rx="9" fill="none" stroke="#ffbe3b" stroke-width="2"/>
+        <rect x="266" width="126" height="60" rx="6" fill="#131518" stroke="#2ee6ff" stroke-opacity="0.55"/>
+        <rect x="280" y="14" width="98" height="6" rx="3" fill="#0d0f10"/>
+        <rect x="310" y="9" width="14" height="16" rx="3" fill="url(#key-grad)" stroke="#2ee6ff"/>
+        <text x="329" y="46" text-anchor="middle" fill="#e8e4da" font-size="11.5" font-weight="700">Pitch -1.54%</text>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,11 @@
+/* onboarding:unfinished */
+.onboarding-elevated-decks-tile__art { display: grid; min-height: 17rem; place-items: center; background: #171717; color: #fff; border: 1px dashed #fff; }
+.onboarding-elevated-decks-tile__art [data-anim] { animation: onboarding-elevated-decks-starter-pulse 4s ease-in-out infinite; }
+.tile-motion[data-crescendo="true"] .onboarding-elevated-decks-tile__art [data-anim] { animation-duration: 1s; }
+.onboarding-elevated-decks-tile__meta { display: grid; gap: 0.75rem; }
+.onboarding-elevated-decks-tile__meta strong { color: #fff; font-family: var(--font-display), sans-serif; font-size: clamp(1.8rem, 5vw, 3.4rem); line-height: 0.9; }
+.onboarding-elevated-decks-tile__index, .onboarding-elevated-decks-tile__go { color: #fff; }
+.onboarding-elevated-decks-tile__pitch { color: #ddd; }
+.onboarding-elevated-decks-artwork { display: grid; place-items: center; background: #171717; color: #fff; }
+@keyframes onboarding-elevated-decks-starter-pulse { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .onboarding-elevated-decks-tile__art [data-anim] { opacity: 1; } }
