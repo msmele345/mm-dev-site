@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
-const tile = (page: Page) => page.locator("#work").getByRole("link", { name: /elevated bpm/i });
+// Elevated Decks' pitch also names Elevated BPM, so find the tile by its slug.
+const tile = (page: Page) => page.locator('#work [data-tile-slug="elevated-bpm"]').getByRole("link");
 const glows = (page: Page) => page.locator(".groovebox-tile__step-glow");
 
 // Skip link, wordmark, 3 nav links, and each Site intro row, then the tile.

@@ -21,6 +21,7 @@ The site has two visual layers:
 Featured projects:
 
 - **elevated-bpm** — groovebox
+- **elevated-decks** — two-deck DJ booth
 - **terminal-one** — trading terminal
 - **telescope** — star field
 - **sound-city** — club flyer under a light rig

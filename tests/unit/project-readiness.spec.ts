@@ -122,8 +122,9 @@ test("a featured project without an invitation is rejected by slug and field", (
 });
 
 test("the production projects carry their reviewed invitations", () => {
-  expect(Object.fromEntries(["elevated-bpm", "terminal-one", "telescope", "sound-city"].map((slug) => [slug, getProject(slug)?.invitation]))).toEqual({
+  expect(Object.fromEntries(["elevated-bpm", "elevated-decks", "terminal-one", "telescope", "sound-city"].map((slug) => [slug, getProject(slug)?.invitation]))).toEqual({
     "elevated-bpm": "Make a beat",
+    "elevated-decks": "Mix your beats",
     "terminal-one": "Pull the lever",
     telescope: "Explore the sky",
     "sound-city": "Find a show",

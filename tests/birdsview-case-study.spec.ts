@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { spawnSync } from "node:child_process";
 import { birdsview } from "@/content/projects/authored/birdsview";
+import selection from "@/content/projects/selection.json";
 import { contrast, cssColor } from "./support/color";
 import { expectRenderedFont } from "./support/rendered-font";
 
@@ -98,12 +99,12 @@ test("published birdsview case study renders complete curated content, artwork, 
   expect(sitemap.status()).toBe(200);
   expect(await sitemap.text()).toContain("https://www.mitchmele.dev/work/birdsview</loc>");
 
-  // Featured wall stays unchanged in Ticket 02
+  // Publishing birdsview leaves the wall to the featured selection
   await page.goto("/");
   const wall = page.getByRole("region", { name: "Project wall" });
   expect(
     await wall.locator("[data-tile-slug]").evaluateAll((tiles) => tiles.map((t) => t.getAttribute("data-tile-slug"))),
-  ).toEqual(["elevated-bpm", "terminal-one", "telescope", "sound-city"]);
+  ).toEqual(selection.featured);
   await expect(wall.locator('[data-tile-slug="birdsview"]')).toHaveCount(0);
 
   // CLI publication gates

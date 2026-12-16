@@ -3,12 +3,13 @@ import { rmSync } from "node:fs";
 import type { ChildProcess } from "node:child_process";
 import { addPreparedFixtureProject, writeFeaturedSelection, writePublishedSelection, createShowcaseApp } from "./support/showcase-app";
 import { buildTransmissionApp, serveTransmissionApp, runTransmissionBuild } from "./support/transmission-app";
+import selection from "@/content/projects/selection.json";
 
 test("build rejects a featured project without a published case study", async () => {
   test.setTimeout(180_000);
   const dir = createShowcaseApp();
   try {
-    writePublishedSelection(dir, ["terminal-one", "telescope", "sound-city"]);
+    writePublishedSelection(dir, selection.published.filter((slug) => slug !== "elevated-bpm"));
     const result = await runTransmissionBuild(dir);
     expect(result.exitCode, result.output).not.toBe(0);
     expect(result.output).toContain('Featured selection "elevated-bpm": no published case-study destination');
@@ -22,7 +23,7 @@ test("unfeaturing and rebuilding retains published identity, metadata, images an
   const dir = createShowcaseApp();
   let server: ChildProcess | undefined;
   const origin = "http://127.0.0.1:3035";
-  const published = ["elevated-bpm", "terminal-one", "telescope", "sound-city"];
+  const published = selection.published;
   async function stopServer() {
     if (server && server.exitCode === null) {
       const exited = new Promise((resolve) => server!.once("exit", resolve));
@@ -67,12 +68,13 @@ test("unfeaturing and rebuilding retains published identity, metadata, images an
     const before = await retainedPage();
     await stopServer();
 
-    writeFeaturedSelection(dir, ["terminal-one", "telescope", "sound-city"]);
+    const remaining = selection.featured.filter((slug) => slug !== "elevated-bpm");
+    writeFeaturedSelection(dir, remaining);
     await buildTransmissionApp(dir);
     server = await serveTransmissionApp(dir, 3035);
     await page.goto(origin);
     const wall = page.getByRole("region", { name: "Project wall" });
-    await expect(wall.getByRole("link")).toHaveCount(3);
+    await expect(wall.getByRole("link")).toHaveCount(remaining.length);
     await expect(wall.locator('a[href="/work/elevated-bpm"]')).toHaveCount(0);
     expect(await retainedPage()).toEqual(before);
     for (const slug of published) {

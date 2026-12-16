@@ -1,13 +1,13 @@
 import { expect, test } from "@playwright/test";
+import { listWallProjects } from "@/content/projects/catalog";
 
-const featured = ["elevated-bpm", "terminal-one", "telescope", "sound-city"] as const;
-
-for (const slug of featured) {
+for (const { slug, screenshots } of listWallProjects()) {
   test(`${slug} plates read as finished images, not author instructions`, async ({ page }) => {
     await page.goto(`/work/${slug}`);
 
     const shots = page.locator(".case__shots");
-    await expect(shots.locator("img")).toHaveCount(2);
+    expect(screenshots.length).toBeGreaterThan(0);
+    await expect(shots.locator("img")).toHaveCount(screenshots.length);
     await expect(shots).not.toContainText(/replace with a live capture/i);
     await expect(shots).not.toContainText(/draft plate/i);
 
