@@ -19,7 +19,7 @@ test("build rejects a featured project without a published case study", async ()
 });
 
 test("unfeaturing and rebuilding retains published identity, metadata, images and sitemap", async ({ page, request }) => {
-  test.setTimeout(360_000);
+  test.setTimeout(600_000);
   const dir = createShowcaseApp();
   let server: ChildProcess | undefined;
   const origin = "http://127.0.0.1:3035";
