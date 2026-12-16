@@ -8,8 +8,9 @@ import {
   writePublishedSelection,
 } from "./support/showcase-app";
 import { buildTransmissionApp, runTransmissionBuild } from "./support/transmission-app";
+import selection from "@/content/projects/selection.json";
 
-const PRODUCTION = ["elevated-bpm", "terminal-one", "telescope", "sound-city"];
+const PRODUCTION = selection.featured;
 const FEATURED = [...PRODUCTION, "signal-loom"];
 const plate = syntheticProject().screenshots[0];
 const story = syntheticProject().story;

@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import selection from "@/content/projects/selection.json";
 
 test("terminal-one publishes its sourced case study", async ({ page }) => {
   const response = await page.goto("/work/terminal-one");
@@ -80,11 +81,11 @@ test("each case study carries its project identity into the hero", async ({ page
   }
 });
 
-test("the project wall presents all four chameleon tiles", async ({ page }) => {
+test("the project wall presents a chameleon tile for every featured project", async ({ page }) => {
   await page.goto("/");
 
   const wall = page.locator("#work");
-  await expect(wall.locator(".tile-motion")).toHaveCount(4);
+  await expect(wall.locator(".tile-motion")).toHaveCount(selection.featured.length);
 
   const terminal = wall.getByRole("link", { name: /terminal one/i });
   await expect(terminal).toHaveAttribute("href", "/work/terminal-one");

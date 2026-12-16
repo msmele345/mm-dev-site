@@ -38,7 +38,7 @@ test("Site intro opens in the case-study mono register and leads to the work", a
   await expectRenderedFont(heading, "IBM Plex Mono");
   await expect(heading).toHaveCSS("text-transform", "uppercase");
 
-  await expect(page.getByRole("region", { name: "Project wall" }).getByRole("link", { name: /elevated bpm/i })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Project wall" }).getByRole("link", { name: /^elevated bpm/i })).toBeVisible();
 });
 
 test("contact links to GitHub and email in lime", async ({ page }) => {

@@ -9,7 +9,8 @@ const COMMITS = "1,234";
 const PUSHED_AT = "2026-02-14T02:00:00Z";
 const PUSHED_ON = "14 Feb 2026"; // 02:00 UTC — the day before in the Americas.
 
-const tile = (page: Page) => page.locator("#work").getByRole("link", { name: /elevated bpm/i });
+// Elevated Decks' pitch also names Elevated BPM, so find the tile by its slug.
+const tile = (page: Page) => page.locator('#work [data-tile-slug="elevated-bpm"]').getByRole("link");
 
 test("the tile carries the project's live github stats", async ({ page }) => {
   await page.goto("/");

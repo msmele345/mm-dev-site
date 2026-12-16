@@ -6,7 +6,7 @@ export const elevatedDecks = {
   pitch:
     "A two-deck techno DJ booth in your browser that teaches you to mix by ear, using the beats you made in Elevated BPM.",
   invitation: "Mix your beats",
-  draft: true,
+  draft: false,
   tile: {
     motif: "two-deck DJ booth",
     displayFace: "Chakra Petch",
