@@ -1,0 +1,108 @@
+---
+title: Teaching people to mix by ear
+date: 2026-12-31 # placeholder - owner sets publish date
+summary: Why Sync earns no lesson credit in Elevated Decks, how it shares a core package with Elevated BPM, and why React stays off the audio clock.
+tags: [elevated-decks, elevated-bpm, web-audio, react]
+---
+
+{/*
+Sources: elevated-decks (origin/main @ 595899d827bb55545367394fc8e66088078373f4)
+- CONCEPT.md
+- README.md
+- GLOSSARY.md
+- src/curriculum/arc.ts
+- src/curriculum/observer.ts
+- src/curriculum/lessons/hold-the-phase.json
+- src/recording/setLog.ts
+- src/recording/coachReplay.ts
+- src/hooks/useDeckReadout.ts
+- docs/issues/v2/curriculum-practice/README.md
+- docs/issues/v2/ebpm-handoff/README.md
+*/}
+
+In [my post on Elevated BPM](/blog/shipping-a-groovebox-that-teaches-techno), I wrote about building a browser groovebox that opens playable on the first click.
+Elevated BPM left DJing out because mixing needs a library of tracks.
+[Elevated Decks](https://elevated-decks-silk.vercel.app) is the second half of that idea: a two-deck techno DJ booth in the browser where your record crate is the music you already made in Elevated BPM.
+
+![Elevated Decks ED-01 booth showing Deck A in amber, the MX-02 mixer in the middle, and Deck B in cyan](/projects/elevated-decks/booth.svg)
+
+## Why Sync earns no credit
+
+Mainstream DJ software puts one-button Sync and stacked waveforms right in front of you.
+That gets a transition out fast, and it lets a beginner mix by eye without learning to hear two kicks drift apart.
+
+Elevated Decks includes a `SYNC` button for freeplay and accessibility, off by default, but turning it on voids credit for any lesson or Practice Gym round.
+In tempo-matching and phase-holding lessons, Ear Mode hides both decks' live pitched BPM readouts as `— —` while keeping base BPM and pitch percentage visible.
+You match the incoming deck by listening and nudging instead of lining up two numbers.
+Turning Sync back off does not let a leftover locked tempo count either.
+The lesson observer waits for a manual pitch-fader move before counting held-bar streaks.
+
+{/* EMBED: drift demo — owner decides */}
+
+## Your crate is your own music
+
+Because both apps share the same project format, Elevated Decks does not need streaming APIs, audio uploads, or a backend.
+Each deck runs its own deterministic Web Audio lookahead clock and an isolated copy of Elevated BPM's instruments.
+It wraps a four-slot pattern bank, slots A through D, into a 64-bar Club track across Intro, Build, Peak, and Outro.
+You can also switch a track to a 32-bar Quick arrangement or a Raw Loop, with no DAW timeline or pattern editor.
+Five starter tracks open ready to play on the first click, and everything saves locally in IndexedDB.
+
+The handoff between the two apps works in both directions.
+You can bring beats from Elevated BPM into your Crate as `.ebpm` bundles, which keep rendered sampler audio slices, or as `?p=` share links, with content hashing to skip duplicate imports.
+In reverse, any starter or imported track in your Crate opens in Elevated BPM in a new tab without stopping a live mix, or exports back out as an `.ebpm` bundle with its slices packed back in.
+
+In v1, Elevated Decks kept a vendored copy of Elevated BPM's `ProjectState` decoder, migrations, and bundle reader in a local folder.
+Once the handoff went two-way and Elevated Decks had to write bundles and share links too, maintaining two copies stopped making sense.
+I moved the `ProjectState` v14 codecs, migrations, and DSP math into `@elevated-bpm/core`, a standalone package with no React, DOM, IndexedDB, or Tone.js dependencies.
+
+## Lessons checked against what you play
+
+As in Elevated BPM, lessons in Elevated Decks are declarative JSON data, not custom UI flows.
+`PerformanceObserver` subscribes to discrete booth events, including deck starts, steps, mixer changes, sync toggles, loops, and cue points, and checks goals against what sounds in Master.
+Lessons test concrete actions: dropping Deck B within 120 ms of the downbeat, holding kicks within 35 ms for 16 bars, swapping low EQ without leaving both bass lines open, layering a manual bar loop, or riding tempo across tracks.
+
+![Hold the Phase lesson in progress with Ear Mode active and a locked-bars progress chip above both decks](/projects/elevated-decks/lesson.svg)
+
+The v1 set of 8 Techno Mixing lessons grew into 17 lessons across three Arcs: Techno Mixing with 8 lessons and the `ED-01` Finale, Club Craft with 4 lessons, and Warehouse & Hypnotic Techniques with 5 lessons and the `ED-02` Finale.
+A Practice Gym adds three repeatable ear-training drills: Drop Timing, Drift Rescue, and Beatmatch.
+In Beatmatch Gym, no live phase numbers or drift arrows appear while a round runs, and diagnostics show up only after you lock in or stop.
+
+## Coach Replay reads the Set Log, not the WAV
+
+You can record a mix from the post-limiter Master bus to a local 16-bit stereo `.wav` file, upstream of headphone cueing so previewing never leaks into the recording.
+In parallel, `SetRecorder` writes booth telemetry to a versioned `.edset.json` `SetLog` covering tracks played, transitions, overlap bars, phase readings, and markers for bass swaps, loops, FX throws, phase drift, and dual-low clashes.
+
+![Coach Replay dialog with Set Summary Card, track timeline, and clickable Flagged Moments](/projects/elevated-decks/replay.svg)
+
+When you open Coach Replay from a saved take or an exported `.edset.json` and `.wav` pair, `analyzeSetLog` never guesses beat grids or muddy bass from the audio.
+It reads the `SetLog` deterministically to build a Set Summary Card and a chronological list of Flagged Moments, such as cleanest bass swap, longest blend, phase drift, dual-low clash, and loop or FX highlights.
+Clicking any moment seeks four seconds early so you hear the lead-in before the handoff or mistake happens.
+
+## Keep React off the audio clock
+
+One rule carried over from Elevated BPM and mattered even more with two clocks running at once.
+Anything that moves with the music updates in `requestAnimationFrame`, never in React state.
+
+Playheads, phrase-map highlights, LED level meters, the recording timer, and the beat-synced club light in the margins all read engine state in an animation loop and write to the DOM:
+
+```ts
+const draw = () => {
+  const readout = controls.readPosition();
+  const text = formatPosition(readout);
+  if (position.current && text !== shown) {
+    position.current.textContent = text;
+    shown = text;
+  }
+  if (phraseMap.current) {
+    const head = (readout.step / (readout.lengthBars * STEP_COUNT)).toFixed(4);
+    if (head !== playhead) {
+      phraseMap.current.style.setProperty("--playhead", head);
+      playhead = head;
+    }
+  }
+  frame = requestAnimationFrame(draw);
+};
+```
+
+React only updates on user input, such as button presses, fader drags, or track loads, and on coarse lesson milestones, such as a progress chip advancing from `10/16` to `11/16` bars.
+The audio clocks never wait on a React render pass while both synth rigs run side by side.
