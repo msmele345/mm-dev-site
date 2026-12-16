@@ -55,9 +55,27 @@ Live production URL check at authoring time: `https://elevated-decks-silk.vercel
   - `npx eslint . --ignore-pattern ".claude/worktrees/**"` — passed (0 errors, 0 warnings; bare `npm run lint` trips only on an untracked local `.claude/worktrees/` build folder outside repo files)
   - `npm run build` — passed (`22/22` static pages prerendered)
 
+## Agent inspection (Ticket 04)
+
+- **Operation:** Built the bespoke Elevated Decks two-deck DJ booth chameleon tile (`Tile.tsx`), static case-study hero artwork (`Artwork.tsx`), and namespaced styles (`identity.css`) under `src/components/showcase/identities/elevated-decks/`, updated the Chakra Petch font comment in `src/fonts.ts`, verified registration with `npm run project -- sync`, and added Seam 1 fixture-app coverage in `tests/elevated-decks-tile.spec.ts` (written TDD Red first). `selection.json` remains unchanged until Ticket 05.
+- **Changed files:**
+  - `src/components/showcase/identities/elevated-decks/{Tile.tsx,Artwork.tsx,identity.css}` (replaced `onboarding:unfinished` scaffolds with CSS/SVG three-bay brushed-steel booth art: `DK-A` amber, `MX-02` mixer with 3-band EQ / discrete clip-path LED meters / crossfader, `DK-B` cyan, ambient/crescendo/reduced-motion static states, and static case-study hero)
+  - `src/fonts.ts` (updated Chakra Petch comment so it covers both `elevated-bpm` and `elevated-decks`; no new font files)
+  - `tests/elevated-decks-tile.spec.ts` (added Seam 1 fixture-app spec exercising `elevated-bpm` and `elevated-decks` side by side)
+  - `docs/verification/showcase-refresh/04/*.png` (recorded 390/768/1440px wall captures, ambient/crescendo/reduced-motion tile captures, Site intro + companions capture, and 390/1440px case-study hero captures)
+  - `issues/showcase-refresh/04-elevated-decks-booth-tile.md` (checked off completed ACs and recorded verification evidence)
+- **Visual inspection & `/code-review` refinements:** Inspected rendered browser captures at 390, 768, and 1440px (plus ambient, crescendo, reduced-motion static, Site intro + companions, and case-study hero views). Replaced `scaleY`-compressed meter segments with fixed `<clipPath>` LED windows so discrete bars illuminate cleanly without squishing, and removed mobile stage letterboxing at 390px. Following parallel Standards + Spec code review, extracted shared local SVG helpers (`DeckPanel`, `StaticEqKnob`, `MeterSlotRects`, `CaseDeckPanel`, `CaseEqColumn`, `CaseMeterBar`), replaced magic Peak index checks with `isPeak`, wired `--ed-amber`/`--ed-led` directly into identity SVG classes, removed the no-op `.case--elevated-decks` block, kept crescendo-only controls poised at rest during ambient motion, and tightened Seam 1 to compare rendered `--tile-accent` CSS values directly across companion tiles.
+- **Commands verified:**
+  - `npm run project -- sync`: `Registration is already current.`
+  - `npm run project -- check elevated-decks`: `Stage: authored`, `Content ready: yes`, `Presentation registered: yes`, `Presentation finished: yes`
+  - `npm run typecheck`: passed
+  - `npx eslint . --ignore-pattern ".claude/worktrees/**"`: passed (0 errors, 0 warnings; bare `npm run lint` trips only on the untracked local `.claude/worktrees/` build folder outside repo files)
+  - `npm run build`: passed (`22/22` static pages prerendered)
+  - `npm test`: passed (`537 passed, 2 skipped, 0 failed`)
+
 ## Owner review
 
 - [ ] Pick invitation wording (`"Mix your beats"` or `"Play a set"`).
 - [ ] Review pitch, problem/build/result copy, and flip `draft: false` when approved (Ticket 05).
 - [ ] Review SVG plates (`booth.svg`, `lesson.svg`, `replay.svg`), alt text, and captions.
-- [ ] Review booth tile and case-study artwork once built (Ticket 04).
+- [ ] Review booth tile and case-study artwork direction (`docs/verification/showcase-refresh/04/`).
