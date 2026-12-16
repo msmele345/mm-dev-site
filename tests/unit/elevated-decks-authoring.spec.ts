@@ -41,7 +41,7 @@ test("elevated-decks authored record carries source-grounded metadata, story, an
 
   expect(project.title).toBe("Elevated Decks");
   expect(project.slug).toBe("elevated-decks");
-  expect(project.draft).toBe(true);
+  expect(project.draft).toBe(false);
   expect(project.invitation.trim().length).toBeGreaterThan(0);
   expect(project.pitch.trim().length).toBeGreaterThan(0);
 

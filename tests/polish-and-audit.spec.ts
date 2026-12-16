@@ -27,12 +27,7 @@ const SURFACES = [
 /** Smallest phone still in the wild, through to a wide desktop. */
 const WIDTHS = [320, 375, 414, 768, 1024, 1280, 1536];
 
-const WALL_TILES = [
-  "elevated-bpm",
-  "terminal-one",
-  "telescope",
-  "sound-city",
-] as const;
+const WALL_TILES = listWallProjects().map((project) => project.slug);
 
 test.describe("responsive", () => {
   for (const { label, path } of SURFACES) {
