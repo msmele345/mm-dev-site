@@ -418,8 +418,8 @@ test.describe("contrast", () => {
   /**
    * Every visible string on a tile has to clear WCAG AA (4.5:1) against what
    * is actually behind it — the faceplate's hardware labels included: the
-   * EB-01 · GROOVEBOX label (which replaced the large title silkscreen) and
-   * the pad labels. They sit on a hardware gradient, so the test reads the
+   * EB-01 · GROOVEBOX label, the 130 tempo readout, the BL-303 lane label,
+   * the pad labels, and the knob labels. They sit on a hardware gradient, so the test reads the
    * gradient's own tokens rather than guessing at a background colour.
    */
   test("faceplate labels clear AA on the hardware they are printed on", async ({
@@ -429,10 +429,17 @@ test.describe("contrast", () => {
       await page.goto(path);
       const selectors =
         path === "/"
-          ? [".groovebox-tile__brand", ".groovebox-tile__pads li"]
+          ? [
+              ".groovebox-tile__brand",
+              ".groovebox-tile__readout",
+              ".groovebox-tile__lane-label",
+              ".groovebox-tile__pads li",
+              ".groovebox-tile__knob-label",
+            ]
           : [".faceplate__brand", ".faceplate__pads li"];
       if (path === "/") {
         await expect(page.locator(".groovebox-tile__brand")).toHaveText("EB-01 · GROOVEBOX");
+        await expect(page.locator(".groovebox-tile__knob-label")).toHaveCount(4);
       }
 
       for (const selector of selectors) {
