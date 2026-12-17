@@ -3,14 +3,14 @@ import { birdsview } from "@/content/projects/authored/birdsview";
 import { cssColor } from "./support/color";
 
 /**
- * The owner-approved production order (birdsview featured ticket 03, updated
- * after showcase-refresh 05 featured elevated-decks). This is the one test that
- * states it literally; other tests read it from the selection.
+ * The owner-approved production order (elevated-bpm + elevated-decks share Row 1;
+ * birdsview starts Row 2 at position 03). This is the one test that states it
+ * literally; other tests read it from the selection.
  */
 const APPROVED_ORDER = [
-  "birdsview",
   "elevated-bpm",
   "elevated-decks",
+  "birdsview",
   "terminal-one",
   "telescope",
   "sound-city",
@@ -26,12 +26,13 @@ async function expectOnlyCrescendo(page: Page, slug: string) {
   await expect(page.locator('.tile-motion[data-crescendo="true"]')).toHaveCount(1);
 }
 
-test("the wall and the Site intro index lead with birdsview, numbered 01–06", async ({ page }) => {
+test("the wall and the Site intro index place elevated-bpm and elevated-decks on row 1 with birdsview at 03", async ({ page }) => {
   await page.goto("/");
   const wall = wallOf(page);
   const rows = siteIndexOf(page).getByRole("link");
   const numbers = ["01", "02", "03", "04", "05", "06"];
   const hrefs = APPROVED_ORDER.map((slug) => `/work/${slug}`);
+  const birdsviewIndex = APPROVED_ORDER.indexOf("birdsview");
 
   expect(
     await wall.locator("[data-tile-slug]").evaluateAll((tiles) => tiles.map((tile) => tile.getAttribute("data-tile-slug"))),
@@ -43,8 +44,11 @@ test("the wall and the Site intro index lead with birdsview, numbered 01–06", 
 
   expect(await rows.evaluateAll((links) => links.map((link) => link.getAttribute("href")))).toEqual(hrefs);
   await expect(rows.locator(".site-intro__position")).toHaveText(numbers);
-  await expect(rows.first()).toHaveAccessibleName(`${birdsview.invitation} ${birdsview.title}`);
-  await expect(rows.first().locator(".site-intro__position")).toHaveCSS("color", cssColor(birdsview.tile.palette.accent));
+  await expect(rows.nth(birdsviewIndex)).toHaveAccessibleName(`${birdsview.invitation} ${birdsview.title}`);
+  await expect(rows.nth(birdsviewIndex).locator(".site-intro__position")).toHaveCSS(
+    "color",
+    cssColor(birdsview.tile.palette.accent),
+  );
 });
 
 test("all six tiles sit in normal grid order at 390, 768, and 1440px", async ({ page }) => {
@@ -101,14 +105,18 @@ test("only one tile crescendos at a time across all six, from the tiles or the i
   await expectOnlyCrescendo(page, "birdsview");
 });
 
-test("birdsview is the wall's first keyboard stop, shows focus, and opens on Enter", async ({ page }) => {
+test("birdsview sits in wall keyboard order at position 03, shows focus, and opens on Enter", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
   await siteIndexOf(page).getByRole("link").last().focus();
-  await page.keyboard.press("Tab");
+
+  const birdsviewIndex = APPROVED_ORDER.indexOf("birdsview");
+  for (let stop = 0; stop <= birdsviewIndex; stop += 1) {
+    await page.keyboard.press("Tab");
+    await expect(tileOf(page, APPROVED_ORDER[stop]).getByRole("link")).toBeFocused();
+  }
 
   const tile = tileOf(page, "birdsview").getByRole("link");
-  await expect(tile).toBeFocused();
   await expect(tile).toHaveCSS("outline-style", "solid");
   await expect(tile).toHaveCSS("outline-color", LIME);
   await expectOnlyCrescendo(page, "birdsview");

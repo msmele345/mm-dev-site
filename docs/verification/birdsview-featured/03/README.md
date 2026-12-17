@@ -2,7 +2,7 @@
 
 Stage: featured
 
-Recorded: 2026-12-17T12:49:56.822Z
+Recorded: 2026-12-17T20:56:35.653Z
 
 Content ready: yes
 
@@ -45,9 +45,9 @@ Live demo check at authoring time: `https://birdsview-ochre.vercel.app` returned
 
 ## Featuring (Ticket 03)
 
-- Operation: add. Incoming `birdsview` at position 1; nothing outgoing.
-- Order: birdsview, elevated-bpm, elevated-decks, terminal-one, telescope, sound-city.
-- Command: `npm run project -- feature birdsview --position 1`. `published` is unchanged.
+- Operation: add (and reorder during owner review on 2026-12-17). `birdsview` sits at position 3 (Row 2 left) so `elevated-bpm` and `elevated-decks` share Row 1; nothing outgoing.
+- Order: elevated-bpm, elevated-decks, birdsview, terminal-one, telescope, sound-city.
+- Selection update: initially added with `npm run project -- feature birdsview --position 1`, then reordered in `src/content/projects/selection.json` per owner review to keep the Elevated companion pair together on Row 1. `published` is unchanged.
 
 ## Owner review
 
@@ -62,43 +62,52 @@ Live demo check at authoring time: `https://birdsview-ochre.vercel.app` returned
 ```text
 
 Branch changes relative to main:
-None.
+M	CONTEXT.md
+M	docs/GLOSSARY.md
+M	docs/adr/0002-chameleon-tile-showcase.md
+M	docs/adr/0004-curated-content-plus-build-time-github-enrichment.md
+M	docs/adr/0006-motion-ambient-plus-hover-crescendo.md
+M	docs/content-schema.md
+M	docs/project-review/birdsview.md
+A	docs/verification/birdsview-featured/03/README.md
+A	docs/verification/birdsview-featured/03/browser/.last-run.json
+A	docs/verification/birdsview-featured/03/browser/project-verification-featu-f791f-ard-touch-and-shared-motion/wall-1440.png
+A	docs/verification/birdsview-featured/03/browser/project-verification-featu-f791f-ard-touch-and-shared-motion/wall-390.png
+A	docs/verification/birdsview-featured/03/browser/project-verification-featu-f791f-ard-touch-and-shared-motion/wall-768.png
+A	docs/verification/birdsview-featured/03/browser/project-verification-publi-1306f-ack-and-responsive-captures/case-study-1440.png
+A	docs/verification/birdsview-featured/03/browser/project-verification-publi-1306f-ack-and-responsive-captures/case-study-390.png
+A	docs/verification/birdsview-featured/03/browser/project-verification-publi-1306f-ack-and-responsive-captures/case-study-768.png
+A	docs/verification/birdsview-featured/03/build.log
+A	docs/verification/birdsview-featured/03/input.json
+A	docs/verification/birdsview-featured/03/playwright.log
+A	docs/verification/birdsview-featured/03/results.json
+A	docs/verification/showcase-refresh/08/wall-1440.png
+A	docs/verification/showcase-refresh/08/wall-390.png
+A	docs/verification/showcase-refresh/08/wall-768.png
+M	eslint.config.mjs
+M	issues/birdsview-featured/03-lead-the-wall.md
+M	issues/showcase-refresh/08-wall-subgrid-row-alignment.md
+M	src/app/globals.css
+M	src/components/MoreProjectsRail.tsx
+M	src/components/tiles/TileMotion.tsx
+M	src/content/projects/rail.ts
+M	src/content/projects/selection.json
+M	tests/birdsview-case-study.spec.ts
+A	tests/birdsview-leads-wall.spec.ts
+M	tests/custom-domain.spec.ts
+M	tests/groovebox-tile-and-motion.spec.ts
+M	tests/publish-case-study-plates.spec.ts
+M	tests/remaining-three-tiles.spec.ts
+A	tests/wall-row-alignment.spec.ts
 Checkout changes:
 M CONTEXT.md
- M docs/GLOSSARY.md
  M docs/adr/0002-chameleon-tile-showcase.md
- M docs/adr/0004-curated-content-plus-build-time-github-enrichment.md
- M docs/adr/0006-motion-ambient-plus-hover-crescendo.md
+ M docs/birdsview-featured-project-spec.md
  M docs/content-schema.md
  M docs/project-review/birdsview.md
- M eslint.config.mjs
- M src/app/globals.css
- M src/components/MoreProjectsRail.tsx
- M src/components/tiles/TileMotion.tsx
- M src/content/projects/rail.ts
  M src/content/projects/selection.json
- M tests/birdsview-case-study.spec.ts
- M tests/custom-domain.spec.ts
- M tests/groovebox-tile-and-motion.spec.ts
- M tests/publish-case-study-plates.spec.ts
- M tests/remaining-three-tiles.spec.ts
-?? docs/verification/birdsview-featured/03/README.md
-?? docs/verification/birdsview-featured/03/browser/.last-run.json
-?? docs/verification/birdsview-featured/03/browser/project-verification-featu-f791f-ard-touch-and-shared-motion/wall-1440.png
-?? docs/verification/birdsview-featured/03/browser/project-verification-featu-f791f-ard-touch-and-shared-motion/wall-390.png
-?? docs/verification/birdsview-featured/03/browser/project-verification-featu-f791f-ard-touch-and-shared-motion/wall-768.png
-?? docs/verification/birdsview-featured/03/browser/project-verification-publi-1306f-ack-and-responsive-captures/case-study-1440.png
-?? docs/verification/birdsview-featured/03/browser/project-verification-publi-1306f-ack-and-responsive-captures/case-study-390.png
-?? docs/verification/birdsview-featured/03/browser/project-verification-publi-1306f-ack-and-responsive-captures/case-study-768.png
-?? docs/verification/birdsview-featured/03/build.log
-?? docs/verification/birdsview-featured/03/input.json
-?? docs/verification/birdsview-featured/03/playwright.log
-?? docs/verification/birdsview-featured/03/results.json
-?? docs/verification/showcase-refresh/08/wall-1440.png
-?? docs/verification/showcase-refresh/08/wall-390.png
-?? docs/verification/showcase-refresh/08/wall-768.png
-?? tests/birdsview-leads-wall.spec.ts
-?? tests/wall-row-alignment.spec.ts
+ M tests/birdsview-leads-wall.spec.ts
+ M tests/elevated-decks-case-study.spec.ts
 
 ```
 

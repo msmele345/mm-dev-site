@@ -75,12 +75,14 @@ test.describe("featured elevated-decks follows elevated-bpm on the wall and in t
     await page.setViewportSize({ width: 1440, height: 900 });
   });
 
-  test("the selection features elevated-decks once, directly after elevated-bpm, and the wall renders it", async ({
+  test("the selection features elevated-decks once, directly after elevated-bpm on the same row, and the wall renders it", async ({
     page,
   }) => {
     const featured: readonly string[] = selection.featured;
+    const bpmIndex = featured.indexOf("elevated-bpm");
     expect(featured.filter((slug) => slug === "elevated-decks")).toHaveLength(1);
-    expect(featured.indexOf("elevated-decks")).toBe(featured.indexOf("elevated-bpm") + 1);
+    expect(featured.indexOf("elevated-decks")).toBe(bpmIndex + 1);
+    expect(bpmIndex % 2, "elevated-bpm starts a two-column row so elevated-decks shares it").toBe(0);
 
     const wall = page.getByRole("region", { name: "Project wall" });
     expect(
@@ -92,6 +94,13 @@ test.describe("featured elevated-decks follows elevated-bpm on the wall and in t
       featured.map((_, index) => String(index + 1).padStart(2, "0")),
     );
     await expect(wall.locator("li:empty")).toHaveCount(0);
+
+    const bpmBox = await wall.locator('[data-tile-slug="elevated-bpm"]').boundingBox();
+    const decksBox = await wall.locator('[data-tile-slug="elevated-decks"]').boundingBox();
+    expect(bpmBox).not.toBeNull();
+    expect(decksBox).not.toBeNull();
+    expect(Math.abs(bpmBox!.y - decksBox!.y), "elevated-bpm and elevated-decks share a row at 1440px").toBeLessThanOrEqual(1);
+    expect(decksBox!.x, "elevated-decks sits to the right of elevated-bpm").toBeGreaterThan(bpmBox!.x);
   });
 
   test("the Site intro index lists Elevated Decks after Elevated BPM with its invitation and accent", async ({ page }) => {
