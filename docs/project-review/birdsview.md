@@ -31,9 +31,9 @@ Live demo check at authoring time: `https://birdsview-ochre.vercel.app` returned
 
 ## Featuring (Ticket 03)
 
-- Operation: add. Incoming `birdsview` at position 1; nothing outgoing.
-- Order: birdsview, elevated-bpm, elevated-decks, terminal-one, telescope, sound-city.
-- Command: `npm run project -- feature birdsview --position 1`. `published` is unchanged.
+- Operation: add (and reorder during owner review on 2026-12-17). `birdsview` sits at position 3 (Row 2 left) so `elevated-bpm` and `elevated-decks` share Row 1; nothing outgoing.
+- Order: elevated-bpm, elevated-decks, birdsview, terminal-one, telescope, sound-city.
+- Selection update: initially added with `npm run project -- feature birdsview --position 1`, then reordered in `src/content/projects/selection.json` per owner review to keep the Elevated companion pair together on Row 1. `published` is unchanged.
 
 ## Owner review
 

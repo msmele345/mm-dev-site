@@ -16,9 +16,9 @@ bento grid (too generic).
 Each featured project is showcased as a **chameleon tile**: a card rendered as a
 mini-world in that project's own visual identity —
 
-- **birdsview** → painted-miniature globe: ink-blue ground, electric-mint Hotspots, a Fly-in that lands a Passport Stamp beside a Fact card
 - **elevated-bpm** → groovebox faceplate: step-sequencer LEDs over a BL-303 acid bass lane (pitch, accent, and slide), 909-style pads, and the bass filter knobs (cutoff, resonance, decay, Env Mod)
 - **elevated-decks** → two-deck DJ booth: amber Deck A, the MX-02 mixer, cyan Deck B, and a crossfader that hands the mix from A to B
+- **birdsview** → painted-miniature globe: ink-blue ground, electric-mint Hotspots, a Fly-in that lands a Passport Stamp beside a Fact card
 - **terminal-one** → trading terminal: scrolling ticker tape, green phosphor numbers
 - **telescope** → star field: twinkling stars, a constellation that draws itself
 - **sound-city** → club flyer under a light rig: grainy dark poster beneath a one-point perspective Violet haze truss ceiling, side battens, and converging beams behind "TONIGHT"
@@ -48,8 +48,9 @@ the identity's accent is Deck B's cyan (`#2ee6ff`).
 
 ## Amendment — 2026-12-17 (Birdsview)
 
-Birdsview leads the featured selection at position 1, ahead of elevated-bpm and
-elevated-decks (see the [birdsview spec](../birdsview-featured-project-spec.md)). Its
-tile is a **painted-miniature globe** on an ink-blue ground with electric-mint Hotspots
+Birdsview joins the featured selection at position 3 (start of Row 2), keeping
+elevated-bpm and elevated-decks paired on Row 1 (see the
+[birdsview spec](../birdsview-featured-project-spec.md)). Its tile is a
+**painted-miniature globe** on an ink-blue ground with electric-mint Hotspots
 (`#45ffd0`), a Fact card in Libre Caslon Display, and a Fly-in crescendo that lands a
 Passport Stamp, distinct from Telescope's star field.

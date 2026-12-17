@@ -36,7 +36,7 @@ status field is added.
 
 | Question | Decision |
 | --- | --- |
-| Wall position | Lead at position 1. Order becomes birdsview, elevated-bpm, terminal-one, telescope, sound-city. |
+| Wall position | Originally position 1 (2026-11-21). **Amended 2026-12-17 during ticket 03 review:** position 3 (start of Row 2) so `elevated-bpm` and `elevated-decks` stay paired on Row 1. Order becomes `elevated-bpm`, `elevated-decks`, `birdsview`, `terminal-one`, `telescope`, `sound-city`. |
 | In-development signal | In the copy only. No schema, tile, or badge changes. |
 | Links | Demo link only (`https://birdsview-ochre.vercel.app`, the repo's GitHub homepage). No repository link while the repo is private. Now Building points to `/work/birdsview`. |
 | Imagery | Hand-drawn SVG plates, like the other four projects. No captures of the running app. |

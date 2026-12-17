@@ -20,9 +20,9 @@ The site has two visual layers:
 
 Featured projects:
 
-- **birdsview** — painted-miniature globe
 - **elevated-bpm** — groovebox
 - **elevated-decks** — two-deck DJ booth
+- **birdsview** — painted-miniature globe
 - **terminal-one** — trading terminal
 - **telescope** — star field
 - **sound-city** — club flyer under a light rig
