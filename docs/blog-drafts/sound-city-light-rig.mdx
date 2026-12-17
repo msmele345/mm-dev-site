@@ -1,0 +1,116 @@
+---
+title: Lighting a room without losing the data
+date: 2026-12-31 # placeholder - owner sets publish date
+summary: How I put a live light rig behind Sound City's event feed without breaking its no-glow rules, text contrast, or motion limits.
+tags: [sound-city, design-systems, webgl]
+---
+
+{/*
+Sources: sound-city (develop @ 486eb39a0415ce267f2df81c48648a5721f61cbd)
+- docs/ux-redesign.md
+- docs/light-rig-spec.md
+- docs/light-rig-2-spec.md
+- GLOSSARY.md
+- src/components/dashboard/rig/looks.ts
+- src/components/dashboard/rig/ceilings.ts
+- src/components/dashboard/rig/color.ts
+- src/components/dashboard/rig/program.ts
+- docs/screenshots/light-rig-2/08-converge-payoff/{before,after}/
+
+Publish note: move docs/blog-drafts/images/sound-city/ to public/blog/sound-city/
+and replace the placeholder date before moving this file to src/content/blog/.
+*/}
+
+[Sound City](https://sound-city-ten.vercel.app) is a Chicago house and techno event guide.
+The first version of its dashboard worked, but it looked like a generic dark-mode SaaS template with radial glows, five random neon accents, nested cards, and drop shadows.
+I threw that layout out and rebuilt the UI around concrete neutrals, one sodium-vapor hazard amber for signal elements, hairline rules instead of cards, and an explicit ban on glow, gradients, and decorative motion.
+The listings became easy to scan, but the For You page stopped feeling like a club.
+
+## One sanctioned exception
+
+I wanted the For You page to feel like a Chicago warehouse room under an overhead rig without bringing glow back to cards and buttons.
+The design rules still ban glow across the UI, with one written exception: the rig behind `/`.
+Events, Artists, Venues, and Saved stay flat.
+
+Code enforces that boundary.
+Rig colors live as OKLCH data inside the rig directory, never as Tailwind tokens.
+An ESLint `no-restricted-imports` rule blocks interface files from importing rig modules, and no heading or button adds glow or a text shadow from the rig.
+The rig layer sits `aria-hidden` with `pointer-events: none` behind the concrete grain and the content, so it never takes focus or intercepts a click.
+
+## The contrast ceiling
+
+Sound City's faintest 12px metadata token, `ink-faint`, must hold a 4.5:1 contrast ratio.
+Measured from the theme tokens in `globals.css`, the background behind the content column can rise from a relative luminance of `0.0031` for `--color-bg` to `0.0092`.
+With a 10% safety margin, the floor zone caps at `0.0083`, which is barely a tint.
+
+Where there is no text, there is no ceiling.
+Zones marked with `data-rig-zone` let the fly space above the masthead and the outer gutters run unrestricted.
+Behind the giant `SOUND CITY` wordmark, the cap is `0.231` for 3:1 large-text contrast, and behind the hazard stripe the cap is `0.110`.
+The rig computes each ceiling from the theme tokens:
+
+```ts
+function backgroundLimit(token: ThemeTokenName, target: number) {
+  const luminance = relativeLuminance(
+    clipToSrgb(oklchToLinearSrgb(themeTokens[token])),
+  );
+  return (luminance + 0.05) / target - 0.05;
+}
+
+export const zoneCeilings = {
+  floor: 0.9 * backgroundLimit("ink-faint", 4.5),
+  wordmark: 0.9 * backgroundLimit("ink", 3),
+  stripe: 0.9 * backgroundLimit("signal", 3),
+} as const;
+```
+
+A unit test parses `globals.css` and fails if `themeTokens` drifts from it.
+If someone changes a grey token later, the ceiling moves with it.
+
+## One broadcast clock for the room
+
+I did not want the show to restart from frame zero on every page load.
+The show program, `rigStateAt(epochMs, mode)`, is a pure function of wall-clock time on a 128 BPM phrase clock.
+Six color looks hold for three minutes each, or 96 bars.
+Together they form an 18-minute cycle driven by `Date.now() % 1_080_000`.
+Every visitor sees the same look at the same moment, and reloading the page drops you back in mid-show.
+
+A Lights button in the masthead dims the room to 15% cold-white house lights over the bare truss, with beams and haze off, and saves that choice in `localStorage`.
+Under `prefers-reduced-motion`, the loop never starts, and the page renders a static frame held on the look's converge pose.
+
+## Motion safety as rules
+
+Motion safety lives in Vitest invariants checked across a full 18-minute cycle:
+
+- No strobes, blinders, hard cuts, or beat-rate pulses
+- No fixture brightness reversal within 1 second
+- Beam pan and tilt capped at 12 degrees per second for every head
+- Chases step at most once per bar, smoothed across the bar
+- No signal amber anywhere in the rig, blocking hues from 39 to 89 degrees at chroma 0.03 or higher across every look, transition frame, and additive mix
+
+That amber rule caught two real bugs during round two.
+First, an OKLab crossfade from deep green to red passes through amber, so room haze and back wall now crossfade through a neutral grey waypoint in `interpolateViaNeutral`.
+Second, red room light and green beams add up to yellow-amber where they overlap, so Acid Split puts its green beams in a magenta room instead.
+Fixtures also swap colors only at zero intensity during a rolling dark change that dims row by row from front to back.
+
+## Round two built a room
+
+Round one met every rule, but its four stacked rectangles and two center beam fans read like a neon sign.
+Round two replaced that frame with a warehouse room in one-point perspective whose vanishing point sits behind the `SOUND CITY` wordmark: receding truss rows lined with LED strips, 16 moving hero heads on the front rows, rear lenses, hanging side battens in the gutters, and two drifting haze layers.
+
+Even then, the wordmark's luminance ceiling clipped the main cue, where all 16 beams converge during bars 64 to 80.
+Moving the converge point up into the open fly space let the beams cross in plain view above `SOUND CITY`:
+
+![For You under the Violet haze rig before the converge rework, with beams aimed behind the wordmark](/blog/sound-city/violet-haze-before.png)
+
+![For You under the Violet haze rig after moving the converge point into the fly space above SOUND CITY](/blog/sound-city/violet-haze-after.png)
+
+In Cyan cut, cyan beams cross a red truss room in the fly space and gutters while the event feed stays on dark concrete:
+
+![For You under the Cyan cut look, with cyan beams crossing inside a red truss room above readable listings](/blog/sound-city/cyan-cut-after.png)
+
+## The renderer
+
+The rig renders through a lazily loaded WebGL2 module with no extra runtime dependencies.
+A bake pass draws the static truss geometry into a mask texture once on mount and resize.
+Each frame, one fragment shader reads that mask, lights the rows, beams, and haze, and soft-clamps every pixel to the strictest measured zone rect behind it.
+If WebGL2 is unavailable or drops context, a static CSS fallback paints the current look and keeps the floor ceiling intact.
