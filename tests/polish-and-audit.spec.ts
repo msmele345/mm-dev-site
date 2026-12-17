@@ -417,11 +417,12 @@ test.describe("images", () => {
 test.describe("contrast", () => {
   /**
    * Every visible string on a tile has to clear WCAG AA (4.5:1) against what
-   * is actually behind it — the faceplate's silkscreen labels included. They
-   * sit on a hardware gradient, so the test reads the gradient's own tokens
-   * rather than guessing at a background colour.
+   * is actually behind it — the faceplate's hardware labels included: the
+   * EB-01 · GROOVEBOX label (which replaced the large title silkscreen) and
+   * the pad labels. They sit on a hardware gradient, so the test reads the
+   * gradient's own tokens rather than guessing at a background colour.
    */
-  test("faceplate silkscreen clears AA on the hardware it is printed on", async ({
+  test("faceplate labels clear AA on the hardware they are printed on", async ({
     page,
   }) => {
     for (const path of ["/", "/work/elevated-bpm"]) {
@@ -430,6 +431,9 @@ test.describe("contrast", () => {
         path === "/"
           ? [".groovebox-tile__brand", ".groovebox-tile__pads li"]
           : [".faceplate__brand", ".faceplate__pads li"];
+      if (path === "/") {
+        await expect(page.locator(".groovebox-tile__brand")).toHaveText("EB-01 · GROOVEBOX");
+      }
 
       for (const selector of selectors) {
         const panelToken = path === "/" ? "--tile-panel" : "--case-panel";
