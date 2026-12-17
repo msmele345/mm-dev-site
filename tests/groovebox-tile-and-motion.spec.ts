@@ -4,7 +4,16 @@ import { listWallProjects } from "@/content/projects/catalog";
 
 // Elevated Decks' pitch also names Elevated BPM, so find the tile by its slug.
 const tile = (page: Page) => page.locator('#work [data-tile-slug="elevated-bpm"]').getByRole("link");
-const glows = (page: Page) => page.locator(".groovebox-tile__step-glow");
+const playhead = (page: Page) => page.locator(".groovebox-tile__playhead");
+const litGlow = (page: Page) =>
+  page.locator('.groovebox-tile__step[data-lit="true"] .groovebox-tile__step-glow').first();
+
+// The worked acid line from elevated-bpm's field guide 04 (1-based steps).
+const ACID_NOTES = [1, 2, 4, 5, 6, 7, 9, 10, 12, 13, 15, 16];
+const ACID_ACCENTS = [4, 10, 12];
+const ACID_SLIDES = [6, 12];
+// Sixteen sixteenths at the deck's default 130 BPM.
+const BAR_SECONDS = (60 / 130) * 4;
 
 // Skip link, wordmark, 3 nav links, and each Site intro row, then the tile.
 const TAB_STOPS_BEFORE_TILE = 15;
@@ -21,7 +30,8 @@ test("wall renders the groovebox faceplate tile from the content file", async ({
   await expect(card).toBeVisible();
   await expect(card).toHaveAttribute("href", "/work/elevated-bpm");
 
-  // Faceplate: a small hardware label, 16 sequencer steps, 4 hardware pads.
+  // Faceplate: a small hardware label and tempo readout, 16 sequencer steps,
+  // the BL-303 bass lane, 4 hardware pads, and 4 filter knobs.
   await expect(card.locator(".groovebox-tile__faceplate")).toHaveAttribute(
     "aria-hidden",
     "true",
@@ -35,6 +45,20 @@ test("wall renders the groovebox faceplate tile from the content file", async ({
   );
   await expect(card.locator(".groovebox-tile__step")).toHaveCount(16);
   await expect(card.locator(".groovebox-tile__pads li")).toHaveCount(4);
+  await expect(card.locator(".groovebox-tile__readout")).toHaveText("130");
+  await expect(card.locator(".groovebox-tile__lane-step")).toHaveCount(16);
+  await expect(card.locator(".groovebox-tile__knob")).toHaveCount(4);
+  await expect(card.locator(".groovebox-tile__knob-label")).toHaveText([
+    "CUTOFF",
+    "RES",
+    "DECAY",
+    "ENV MOD",
+  ]);
+
+  // Drawings, not controls: the tile is one link with nothing focusable inside.
+  await expect(
+    card.locator("a, button, input, select, textarea, [tabindex]"),
+  ).toHaveCount(0);
 
   // The tile wears elevated-bpm's palette, not the chrome's raised ink.
   await expect(card).toHaveCSS("background-color", "rgb(12, 13, 15)");
@@ -74,6 +98,62 @@ test("the title sits in the shared tile meta below the faceplate, once", async (
   expect(spoken).toMatch(/Open case study\s*$/);
   expect(spoken.split(elevatedBpm.title).length - 1).toBe(1);
   await expect(card).toHaveAccessibleName(new RegExp(elevatedBpm.title));
+});
+
+test("the bass lane plays the field guide's acid line", async ({ page }) => {
+  await page.goto("/");
+
+  const lane = tile(page).locator(".groovebox-tile__lane");
+  const notes = lane.locator(".groovebox-tile__note");
+  await expect(notes).toHaveCount(ACID_NOTES.length);
+  expect(
+    await notes.evaluateAll((nodes) => nodes.map((node) => Number(node.getAttribute("data-step")))),
+  ).toEqual(ACID_NOTES);
+
+  // Three pitch heights: C2, E♭2, C3, drawn low to high.
+  const pitches = await notes.evaluateAll((nodes) =>
+    nodes.map((node) => ({
+      pitch: node.getAttribute("data-pitch"),
+      y: node.getBoundingClientRect().top,
+    })),
+  );
+  expect(new Set(pitches.map(({ pitch }) => pitch))).toEqual(new Set(["C2", "Eb2", "C3"]));
+  const yOf = (pitch: string) => pitches.find((note) => note.pitch === pitch)!.y;
+  expect(yOf("C3")).toBeLessThan(yOf("Eb2"));
+  expect(yOf("Eb2")).toBeLessThan(yOf("C2"));
+
+  const accents = lane.locator('.groovebox-tile__note[data-accent="true"]');
+  expect(
+    await accents.evaluateAll((nodes) => nodes.map((node) => Number(node.getAttribute("data-step")))),
+  ).toEqual(ACID_ACCENTS);
+
+  const ties = lane.locator(".groovebox-tile__tie");
+  expect(
+    await ties.evaluateAll((nodes) => nodes.map((node) => Number(node.getAttribute("data-from")))),
+  ).toEqual(ACID_SLIDES);
+});
+
+test("the faceplate has no empty band at any width", async ({ page }) => {
+  await page.goto("/");
+  const faceplate = tile(page).locator(".groovebox-tile__faceplate");
+
+  for (const width of [390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.evaluate(() => document.fonts.ready);
+    const layout = await faceplate.evaluate((el) => {
+      const sections = [".groovebox-tile__topline", ".groovebox-tile__sequencer", ".groovebox-tile__strip"]
+        .map((selector) => el.querySelector(selector)!.getBoundingClientRect());
+      const lane = el.querySelector(".groovebox-tile__lane")!.getBoundingClientRect();
+      return {
+        gaps: sections.slice(1).map((rect, i) => rect.top - sections[i].bottom),
+        laneShare: lane.height / el.getBoundingClientRect().height,
+      };
+    });
+    for (const gap of layout.gaps) {
+      expect(gap, `${width}px gap between faceplate sections`).toBeLessThanOrEqual(16);
+    }
+    expect(layout.laneShare, `${width}px bass lane share`).toBeGreaterThanOrEqual(0.3);
+  }
 });
 
 test("index, title, and art frame line up with the tile beside it", async ({
@@ -121,24 +201,38 @@ test("ambient state idles by default", async ({ page }) => {
   await page.goto("/");
 
   await tile(page).scrollIntoViewIfNeeded();
-  const litGlow = page
-    .locator('.groovebox-tile__step[data-lit="true"] .groovebox-tile__step-glow')
-    .first();
-  await expect(litGlow).toHaveCSS("animation-name", "groove-ambient");
-  await expect(litGlow).toHaveCSS("animation-play-state", "running");
+  await expect(litGlow(page)).toHaveCSS("animation-name", "groove-ambient");
+  await expect(litGlow(page)).toHaveCSS("animation-play-state", "running");
+  await expect(page.locator(".groovebox-tile__knob--cutoff .groovebox-tile__pointer")).toHaveCSS(
+    "animation-name",
+    "groove-drift",
+  );
+  // The playhead only runs in the crescendo.
+  await expect(playhead(page)).toHaveCSS("opacity", "0");
 });
+
+async function expectRunningGroove(page: Page) {
+  await expect(playhead(page)).toHaveCSS("animation-name", "groove-playhead");
+  await expect(playhead(page)).toHaveCSS("animation-duration", `${BAR_SECONDS.toFixed(3).replace(/0+$/, "")}s`);
+  await expect(playhead(page)).toHaveCSS("animation-timing-function", "steps(16)");
+  await expect(playhead(page)).toHaveCSS("opacity", "1");
+  for (const knob of ["cutoff", "env-mod"]) {
+    await expect(
+      page.locator(`.groovebox-tile__knob--${knob} .groovebox-tile__pointer`),
+    ).toHaveCSS("animation-name", "groove-sweep");
+  }
+  await expect(
+    page.locator('.groovebox-tile__note[data-accent="true"]').first(),
+  ).toHaveCSS("animation-name", "groove-accent");
+  await expect(page.locator(".groovebox-tile__tie").first()).toHaveCSS("animation-name", "groove-tie");
+}
 
 test("hover triggers the crescendo", async ({ page }) => {
   await page.goto("/");
 
-  const card = tile(page);
-  await card.hover();
-
-  await expect(glows(page).first()).toHaveCSS("animation-name", "groove-chase");
-  await expect(glows(page).first()).toHaveCSS(
-    "animation-play-state",
-    "running",
-  );
+  await tile(page).hover();
+  await expectRunningGroove(page);
+  await expect(playhead(page)).toHaveCSS("animation-play-state", "running");
 });
 
 test("keyboard focus triggers the crescendo with a lime focus ring", async ({
@@ -153,7 +247,7 @@ test("keyboard focus triggers the crescendo with a lime focus ring", async ({
   }
   await expect(card).toBeFocused();
 
-  await expect(glows(page).first()).toHaveCSS("animation-name", "groove-chase");
+  await expectRunningGroove(page);
   await expect(card).toHaveCSS("outline-color", "rgb(198, 255, 0)");
 });
 
@@ -165,13 +259,25 @@ test("reduced motion renders the deliberate static state", async ({ page }) => {
   await expect(card).toBeVisible();
   await expect(card).toHaveAttribute("href", "/work/elevated-bpm");
 
-  // No animation anywhere on the tile; the frozen art carries the identity.
-  await expect(glows(page).first()).toHaveCSS("animation-name", "none");
-  const litGlow = page
-    .locator('.groovebox-tile__step[data-lit="true"] .groovebox-tile__step-glow')
-    .first();
-  await expect(litGlow).toHaveCSS("animation-name", "none");
-  await expect(litGlow).toHaveCSS("opacity", "1");
+  // Nothing on the faceplate moves, even mid-crescendo.
+  await card.hover();
+  const animated = await card.locator(".groovebox-tile__faceplate").evaluate((el) =>
+    [el, ...el.querySelectorAll("*")]
+      .filter((node) => getComputedStyle(node).animationName !== "none")
+      .map((node) => node.className),
+  );
+  expect(animated).toEqual([]);
+
+  // The frozen art: beat LEDs lit, playhead parked on step 4 (the accented C3).
+  await expect(litGlow(page)).toHaveCSS("opacity", "1");
+  await expect(playhead(page)).toHaveCSS("opacity", "1");
+  const parked = await playhead(page).evaluate((el) => {
+    const lane = el.parentElement!.querySelector(".groovebox-tile__lane-step:nth-child(4)")!;
+    const head = el.getBoundingClientRect();
+    const step = lane.getBoundingClientRect();
+    return Math.abs(head.left + head.width / 2 - (step.left + step.width / 2));
+  });
+  expect(parked).toBeLessThanOrEqual(1);
 });
 
 test("ambient animation pauses off-screen and resumes on re-entry", async ({
@@ -180,19 +286,19 @@ test("ambient animation pauses off-screen and resumes on re-entry", async ({
   await page.goto("/");
 
   const motion = page.locator(".tile-motion").first();
-  const litGlow = page
-    .locator('.groovebox-tile__step[data-lit="true"] .groovebox-tile__step-glow')
-    .first();
+  const pointer = page.locator(".groovebox-tile__knob--cutoff .groovebox-tile__pointer");
 
   await motion.scrollIntoViewIfNeeded();
   await expect(motion).toHaveAttribute("data-in-view", "true");
-  await expect(litGlow).toHaveCSS("animation-play-state", "running");
+  await expect(litGlow(page)).toHaveCSS("animation-play-state", "running");
+  await expect(pointer).toHaveCSS("animation-play-state", "running");
 
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
   await expect(motion).toHaveAttribute("data-in-view", "false");
-  await expect(litGlow).toHaveCSS("animation-play-state", "paused");
+  await expect(litGlow(page)).toHaveCSS("animation-play-state", "paused");
+  await expect(pointer).toHaveCSS("animation-play-state", "paused");
 
   await motion.scrollIntoViewIfNeeded();
   await expect(motion).toHaveAttribute("data-in-view", "true");
-  await expect(litGlow).toHaveCSS("animation-play-state", "running");
+  await expect(litGlow(page)).toHaveCSS("animation-play-state", "running");
 });

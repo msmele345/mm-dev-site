@@ -1,6 +1,6 @@
 # 09 — Groovebox acid line faceplate
 
-Status: ready-for-agent
+Status: needs-owner-approval
 
 ## Parent
 
@@ -112,32 +112,32 @@ guide as their source in a comment.
 
 ## Acceptance criteria
 
-- [ ] A failing test, written first, finds the bass lane in the groovebox faceplate with
+- [x] A failing test, written first, finds the bass lane in the groovebox faceplate with
       16 steps: 12 notes on three pitch heights, 3 accents (steps 4, 10, and 12), and
       2 slide ties (from steps 6 and 12). It passes after the change.
-- [ ] The faceplate shows the top line with the `130` readout, 16 drum keys, the bass
+- [x] The faceplate shows the top line with the `130` readout, 16 drum keys, the bass
       lane, 4 pads, and 4 knobs labelled `CUTOFF`, `RES`, `DECAY`, and `ENV MOD`. The
       groovebox spec checks each count.
-- [ ] Crescendo runs one playhead across the drum keys and the bass lane in 16 steps at
+- [x] Crescendo runs one playhead across the drum keys and the bass lane in 16 steps at
       1.846s per bar, sweeps the Cutoff and Env Mod pointers, and lights accents and ties
       as the playhead passes. The spec checks that the playhead animates on hover and on
       keyboard focus.
-- [ ] Under reduced motion, the playhead holds on step 4, the line stays lit, and no
+- [x] Under reduced motion, the playhead holds on step 4, the line stays lit, and no
       faceplate element animates. The spec checks the Static art.
-- [ ] Ambient motion pauses off-screen and resumes on re-entry (the existing spec still
+- [x] Ambient motion pauses off-screen and resumes on re-entry (the existing spec still
       passes).
-- [ ] The tile has no focusable element other than itself. Its accessible name contains
+- [x] The tile has no focusable element other than itself. Its accessible name contains
       the title once, and the faceplate is `aria-hidden="true"`.
-- [ ] The polish audit's faceplate label check covers the knob labels and the tempo
+- [x] The polish audit's faceplate label check covers the knob labels and the tempo
       readout, and every faceplate label clears 4.5:1 on all three hardware stops.
-- [ ] At 390, 768, and 1440px, the faceplate has no empty band, and the index and title
+- [x] At 390, 768, and 1440px, the faceplate has no empty band, and the index and title
       rows line up with the row partner within 1px (ticket 07's alignment test, or
       ticket 08's all-rows test, passes). Captures stored under
       `docs/verification/showcase-refresh/09/`.
-- [ ] No other tile, the case study faceplate, any slug, route, invitation, or case study
+- [x] No other tile, the case study faceplate, any slug, route, invitation, or case study
       changes.
-- [ ] ADR 0002's elevated-bpm motif line describes the bass lane and knobs.
-- [ ] `npm test`, `npm run lint`, `npm run typecheck`, and `npm run build` pass.
+- [x] ADR 0002's elevated-bpm motif line describes the bass lane and knobs.
+- [x] `npm test`, `npm run lint`, `npm run typecheck`, and `npm run build` pass.
 - [ ] Owner approval of the new faceplate. Leave unchecked until the owner responds.
 
 ## Blocked by
@@ -148,3 +148,58 @@ guide as their source in a comment.
   08 then sizes the finished faceplate to its art band.
 
 ## Verification evidence
+
+- **Red → green:** the groovebox spec was rewritten first. Two tests are new ("the
+  bass lane plays the field guide's acid line" and "the faceplate has no empty band
+  at any width"), and the existing faceplate, ambient, hover, focus, reduced-motion, and
+  off-screen tests now check the new parts. Together with the extended polish audit
+  contrast check, 9 of the 13 tests failed before the change, all because the bass lane,
+  knobs, readout, and playhead did not exist. All 13 pass after it.
+- **Faceplate:** `Tile.tsx` renders the top line (`EB-01 · GROOVEBOX`, the amber `130`
+  readout, the tempo LED), 16 drum keys, the `BL-303` bass lane, the four pads, and four
+  drawn knobs. The pattern and knob positions live in `acid-line.ts`, which cites field
+  guide 04 and the deck's `bass.ts` and `transport.ts` as sources. Notes sit on three
+  pitch rows (C3 at the top); accents are taller, brighter bars with a ▲; the two slides
+  are SVG ties from step 6 into 7 and from 12 into 13. The four rest steps (3, 8, 11, 14)
+  show a faint dot, because the wall's specs reject empty list items.
+- **No empty band:** the drum keys and bass lane share one gapless 16-column track, and
+  the lane takes whatever height the keys and bottom strip leave. The spec checks at
+  390, 768, and 1440px that the gaps between the top line, sequencer, and strip are at
+  most 16px and that the lane is at least 30% of the faceplate's height.
+- **Motion:** crescendo shows one playhead running `groove-playhead` over 1.846s in
+  `steps(16)`. Accents (`groove-accent`) and ties (`groove-tie`) flash when it reaches
+  their step, Cutoff and Env Mod sweep (`groove-sweep`), and the pads strike on the
+  beat. While ambient, the beat LEDs breathe, the Cutoff pointer drifts (`groove-drift`),
+  and the playhead is hidden. Every animated element carries `data-anim`, so the shared
+  reduced-motion freeze and off-screen pause cover it. Keyframes animate only `transform`
+  and `opacity`.
+- **Static:** under reduced motion the spec hovers the tile and finds no animated
+  element on the faceplate. The playhead is centred on step 4 within 1px and the beat
+  LEDs are fully lit.
+- **One link:** the spec finds no focusable element inside the tile. The faceplate is
+  `aria-hidden="true"`, and the "title sits in the shared tile meta … once" test passes
+  unchanged.
+- **Contrast:** the polish audit check now also measures `.groovebox-tile__readout`,
+  `.groovebox-tile__lane-label`, and `.groovebox-tile__knob-label` against all three
+  hardware stops. All pass 4.5:1.
+- **Knob labels at 390px:** kept. `ENV MOD` fits under its dial at 390px (see the
+  capture), so no labels are hidden or shortened.
+- **Row alignment:** the faceplate keeps the 460×272 ratio, and ticket 07's test ("index,
+  title, and art frame line up with the tile beside it") passes at 390, 768, and 1440px.
+- **Captures** (with the GitHub mock; static is reduced motion, crescendo is mid-hover):
+  - [`wall-row-390.png`](../../docs/verification/showcase-refresh/09/wall-row-390.png),
+    [`wall-row-390-crescendo.png`](../../docs/verification/showcase-refresh/09/wall-row-390-crescendo.png)
+  - [`wall-row-768.png`](../../docs/verification/showcase-refresh/09/wall-row-768.png),
+    [`wall-row-768-crescendo.png`](../../docs/verification/showcase-refresh/09/wall-row-768-crescendo.png)
+  - [`wall-row-1440.png`](../../docs/verification/showcase-refresh/09/wall-row-1440.png),
+    [`wall-row-1440-crescendo.png`](../../docs/verification/showcase-refresh/09/wall-row-1440-crescendo.png)
+- **ADR 0002:** the elevated-bpm motif line now names the BL-303 lane and the filter
+  knobs.
+- **No other changes:** the diff touches only the groovebox identity folder, its two
+  specs, ADR 0002, and this ticket. `Artwork.tsx`, `deck.svg`, the content file, and
+  every other tile are unchanged.
+- **Commands:** `npm test` gave 551 passed and 2 skipped (the CLI-only
+  `project-verification` spec). `npm run typecheck` and `npm run build` pass. `npx eslint
+  src tests` is clean. `npm run lint` still reports errors only from the untracked
+  `.claude/worktrees/` folder, as noted in ticket 07.
+

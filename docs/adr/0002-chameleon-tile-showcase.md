@@ -16,7 +16,7 @@ bento grid (too generic).
 Each featured project is showcased as a **chameleon tile**: a card rendered as a
 mini-world in that project's own visual identity —
 
-- **elevated-bpm** → groovebox faceplate: step-sequencer LEDs, 909-style pads
+- **elevated-bpm** → groovebox faceplate: step-sequencer LEDs over a BL-303 acid bass lane (pitch, accent, and slide), 909-style pads, and the bass filter knobs (cutoff, resonance, decay, Env Mod)
 - **elevated-decks** → two-deck DJ booth: amber Deck A, the MX-02 mixer, cyan Deck B, and a crossfader that hands the mix from A to B
 - **terminal-one** → trading terminal: scrolling ticker tape, green phosphor numbers
 - **telescope** → star field: twinkling stars, a constellation that draws itself
