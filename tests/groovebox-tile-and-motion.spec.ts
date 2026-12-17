@@ -1,4 +1,6 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
+import { elevatedBpm } from "@/content/projects/authored/elevated-bpm";
+import { listWallProjects } from "@/content/projects/catalog";
 
 // Elevated Decks' pitch also names Elevated BPM, so find the tile by its slug.
 const tile = (page: Page) => page.locator('#work [data-tile-slug="elevated-bpm"]').getByRole("link");
@@ -19,9 +21,17 @@ test("wall renders the groovebox faceplate tile from the content file", async ({
   await expect(card).toBeVisible();
   await expect(card).toHaveAttribute("href", "/work/elevated-bpm");
 
-  // Faceplate: silkscreen name, 16 sequencer steps, 4 hardware pads.
-  await expect(card.locator(".groovebox-tile__silkscreen")).toHaveText(
-    /elevated bpm/i,
+  // Faceplate: a small hardware label, 16 sequencer steps, 4 hardware pads.
+  await expect(card.locator(".groovebox-tile__faceplate")).toHaveAttribute(
+    "aria-hidden",
+    "true",
+  );
+  await expect(card.locator(".groovebox-tile__faceplate")).toContainText(
+    "EB-01 · GROOVEBOX",
+  );
+  await expect(card.locator(".groovebox-tile__faceplate")).not.toContainText(
+    elevatedBpm.title,
+    { ignoreCase: true },
   );
   await expect(card.locator(".groovebox-tile__step")).toHaveCount(16);
   await expect(card.locator(".groovebox-tile__pads li")).toHaveCount(4);
@@ -37,6 +47,74 @@ test("wall renders the groovebox faceplate tile from the content file", async ({
   await expect(
     page.getByRole("heading", { name: /elevated bpm/i, level: 1 }),
   ).toBeVisible();
+});
+
+test("the title sits in the shared tile meta below the faceplate, once", async ({
+  page,
+}) => {
+  await page.goto("/");
+
+  const card = tile(page);
+  await expect(card).toHaveClass(/\bchameleon-tile\b/);
+
+  const title = card.locator("strong");
+  await expect(title).toHaveText(elevatedBpm.title);
+  const faceplate = await card.locator(".groovebox-tile__faceplate").boundingBox();
+  const titleBox = await title.boundingBox();
+  expect(titleBox!.y).toBeGreaterThanOrEqual(faceplate!.y + faceplate!.height);
+
+  // Same meta as every sibling: index, title, pitch, then the way in. The
+  // faceplate label is decorative, so screen readers hear the title once.
+  const spoken = await card.evaluate((el) => {
+    const clone = el.cloneNode(true) as HTMLElement;
+    clone.querySelectorAll('[aria-hidden="true"]').forEach((node) => node.remove());
+    return clone.textContent ?? "";
+  });
+  expect(spoken.startsWith(`01${elevatedBpm.title}${elevatedBpm.pitch}`)).toBe(true);
+  expect(spoken).toMatch(/Open case study\s*$/);
+  expect(spoken.split(elevatedBpm.title).length - 1).toBe(1);
+  await expect(card).toHaveAccessibleName(new RegExp(elevatedBpm.title));
+});
+
+test("index, title, and art frame line up with the tile beside it", async ({
+  page,
+}) => {
+  const wall = listWallProjects().map((project) => project.slug);
+  const position = wall.indexOf("elevated-bpm");
+  // Two columns from 56rem: pairs are (0,1), (2,3)... so the row partner is position ^ 1.
+  // Below 56rem the pair stacks, so offsets are measured from each tile's own top edge.
+  const partner = wall[position ^ 1];
+  test.skip(!partner, "elevated-bpm has no tile beside it");
+
+  await page.goto("/");
+  const linkOf = (slug: string) =>
+    page.locator(`#work [data-tile-slug="${slug}"]`).getByRole("link");
+  const rows = async (link: Locator) =>
+    link.evaluate((el) => {
+      const top = el.getBoundingClientRect().top;
+      const art = el.firstElementChild!.getBoundingClientRect();
+      const meta = el.querySelector('[class$="__meta"]')!;
+      const at = (node: Element | null) => node!.getBoundingClientRect().top - top;
+      return {
+        artHeight: art.height,
+        index: at(meta.querySelector('[class$="__index"]')),
+        title: at(meta.querySelector("strong")),
+      };
+    });
+
+  for (const width of [390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.evaluate(() => document.fonts.ready);
+    await page.evaluate(
+      () => new Promise((resolve) => requestAnimationFrame(resolve)),
+    );
+
+    const bpm = await rows(linkOf("elevated-bpm"));
+    const partnerRows = await rows(linkOf(partner));
+    expect(Math.abs(bpm.artHeight - partnerRows.artHeight), `${width}px art height`).toBeLessThanOrEqual(1);
+    expect(Math.abs(bpm.index - partnerRows.index), `${width}px index row`).toBeLessThanOrEqual(1);
+    expect(Math.abs(bpm.title - partnerRows.title), `${width}px title row`).toBeLessThanOrEqual(1);
+  }
 });
 
 test("ambient state idles by default", async ({ page }) => {
