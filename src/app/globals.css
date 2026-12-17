@@ -558,7 +558,7 @@ body {
    Breadth below the wall, one tier down in every dimension: chrome palette
    instead of project palettes, roughly a quarter of a tile's footprint, no
    motion, and no page behind the card. The rail is a list of what else there
-   is; the wall is what the four featured projects are. */
+   is; the wall is what the featured projects are. */
 .rail h2 {
   margin: 0;
   color: var(--color-paper);
@@ -1012,16 +1012,15 @@ body {
 
 /* Shared chameleon tile shell. Shared geometry keeps the wall calm; everything
    inside the frame belongs to the project, styled by its own identity.css in
-   src/components/showcase/identities/<slug>/. Rows pack to the top: a tile
-   shorter than its row neighbour keeps its art at its own height instead of
-   stretching it, so the index and title rows line up across the row. */
+   src/components/showcase/identities/<slug>/. */
 .chameleon-tile {
   display: grid;
-  align-content: start;
   gap: 1rem;
   height: 100%;
   padding: clamp(1.25rem, 3vw, 2rem);
   overflow: hidden;
+  /* Keep keyboard focus clear of the sticky header when a tall tile scrolls into view. */
+  scroll-margin-top: 4.5rem;
   background: var(--tile-ground);
   border: var(--line) solid color-mix(in srgb, var(--tile-ink) 8%, transparent);
   color: var(--tile-ink);
@@ -1031,12 +1030,37 @@ body {
   transition: transform 160ms ease;
 }
 
+.chameleon-tile > [class$="__meta"] {
+  align-self: start;
+}
+
 .chameleon-tile:hover { transform: translateY(-2px); }
 .chameleon-tile:is(:hover, :focus-visible) { border-color: var(--tile-accent); }
 .chameleon-tile:focus-visible { outline: var(--focus-ring); outline-offset: 3px; }
 
 @media (min-width: 56rem) {
-  .project-wall__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .project-wall__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Two-column rows share one art band and one meta band via CSS subgrid,
+     so art frames, index rows, and titles line up across every row regardless
+     of which two identities sit side by side. Locking the art frame's width to
+     the column keeps aspect-ratio art (such as the groovebox faceplate) from
+     widening past the column when stretched to a taller partner's art band. */
+  .project-wall__grid > li,
+  .project-wall__grid .tile-motion,
+  .project-wall__grid .chameleon-tile {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+  }
+
+  .project-wall__grid .chameleon-tile > :first-child {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+  }
 }
 
 /* Static state: every chameleon identity freezes its animated parts; each

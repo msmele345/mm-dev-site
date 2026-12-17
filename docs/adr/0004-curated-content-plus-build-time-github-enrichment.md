@@ -1,13 +1,15 @@
 # ADR 0004 — Curated content + build-time GitHub enrichment
 
-Status: accepted — 2026-08-17
+Status: accepted — 2026-08-17. Amended 2026-12-17: added birdsview and elevated-decks.
 
 ## Context
 
 Of the showcased projects, only elevated-bpm, terminal-one, telescope, and sound-city
-have GitHub remotes (github.com/msmele345). scholar has no remote; change-buddy and
-infra-as-code aren't git repos. A purely API-driven site would drop them and surrender
-narrative control; a purely hand-written site lets stats rot.
+have public GitHub remotes (github.com/msmele345). birdsview and elevated-decks keep
+their repositories private/unlinked, so their records omit `links.repo` and render
+without live stats. scholar has no remote; change-buddy and infra-as-code aren't git
+repos. A purely API-driven site would drop them and surrender narrative control; a
+purely hand-written site lets stats rot.
 
 ## Decision
 

@@ -7,7 +7,7 @@ import { listEnrichedRailProjects } from "@/content/projects/catalog";
  * case-study pages — one chrome-voiced card per project, linking straight out
  * to the repository.
  *
- * The tier is the message: the wall is what these four projects *are*, the
+ * The tier is the message: the wall is what the featured projects *are*, the
  * rail is what else there is. Which projects that means is curated in
  * `content/projects/rail.ts`, never crawled from the public repo list.
  */

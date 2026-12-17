@@ -7,7 +7,7 @@ import { useTileMotion } from "./use-tile-motion";
 /**
  * Wraps a chameleon tile and publishes its viewport visibility as
  * `data-in-view`, so tile CSS can pause ambient motion off-screen.
- * Kept tiny and tile-agnostic — issue 05 reuses this for all four tiles.
+ * Kept tiny and tile-agnostic — every featured tile reuses it.
  * ProjectWallMotion owns the single active slug across hover, focus, and
  * tap-and-hold; this wrapper publishes that state for tile CSS.
  */

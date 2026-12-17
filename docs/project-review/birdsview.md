@@ -29,6 +29,12 @@ Live demo check at authoring time: `https://birdsview-ochre.vercel.app` returned
 - **Result & deferred scope:** release-one status grounded in `docs/spec.md` and `docs/specs/*`; counts (`26 locations across all seven continents`, `two guided tours`) verified directly from `src/data/locations.json` and `src/data/tours.json`; deferred day/night lighting and clouds grounded in `ADR 0011`; deferred quiz grounded in `ADR 0005` and `docs/spec.md`. No usage, performance, or launch claims appear.
 - **SVG plates (`globe.svg`, `fact-card.svg`):** hand-drawn vector illustrations in the birdsview palette with no Google or EOX imagery.
 
+## Featuring (Ticket 03)
+
+- Operation: add. Incoming `birdsview` at position 1; nothing outgoing.
+- Order: birdsview, elevated-bpm, elevated-decks, terminal-one, telescope, sound-city.
+- Command: `npm run project -- feature birdsview --position 1`. `published` is unchanged.
+
 ## Owner review
 
 - [ ] Review source-grounded copy (pitch, invitation, and problem/build/result story) and flip `draft: false` when approved.

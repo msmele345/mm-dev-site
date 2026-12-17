@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import selection from "@/content/projects/selection.json";
 
 const CANONICAL = "https://www.mitchmele.dev";
 
@@ -7,10 +8,7 @@ const EXPECTED_URLS = [
   CANONICAL,
   `${CANONICAL}/blog`,
   `${CANONICAL}/blog/shipping-a-groovebox-that-teaches-techno`,
-  `${CANONICAL}/work/elevated-bpm`,
-  `${CANONICAL}/work/terminal-one`,
-  `${CANONICAL}/work/telescope`,
-  `${CANONICAL}/work/sound-city`,
+  ...selection.published.map((slug) => `${CANONICAL}/work/${slug}`),
 ] as const;
 
 const locs = (xml: string) =>

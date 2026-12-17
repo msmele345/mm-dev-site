@@ -3,8 +3,9 @@
 Domain vocabulary for the site. Issues, ADRs, and code use these terms.
 
 - **Chameleon tile** — a featured project's card on the home page, rendered as a
-  mini-world in that project's own visual identity (groovebox faceplate, two-deck DJ
-  booth, trading terminal, star field, club flyer under a light rig). See ADR 0002.
+  mini-world in that project's own visual identity (painted-miniature globe, groovebox
+  faceplate, two-deck DJ booth, trading terminal, star field, club flyer under a light
+  rig). See ADR 0002.
 - **Chrome** — everything around the tiles: nav, Site intro, blog, footer. Ink-black
   ground, white type, electric lime accent. See ADR 0003.
 - **Site intro** — the compact home-page opening: an eyebrow, the page headline, one

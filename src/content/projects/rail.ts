@@ -5,7 +5,7 @@ import type { RailProject } from "./schema";
  * actually shown.
  *
  * The two are deliberately separate. Curating the rail is an editorial act
- * that happens far more often than writing a new entry — the wall's four
+ * that happens far more often than writing a new entry — the wall's
  * projects are the site's fixed argument, while the rail is "what else there
  * is right now". Keeping a written entry around after it leaves the rail
  * means the next rotation is a one-line change to RAIL_SLUGS rather than
