@@ -1,4 +1,4 @@
-import { expect, test, type Locator, type Page } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { elevatedBpm } from "@/content/projects/authored/elevated-bpm";
 import { listWallProjects } from "@/content/projects/catalog";
 
@@ -15,8 +15,9 @@ const ACID_SLIDES = [6, 12];
 // Sixteen sixteenths at the deck's default 130 BPM.
 const BAR_SECONDS = (60 / 130) * 4;
 
-// Skip link, wordmark, 3 nav links, and each Site intro row, then the tile.
-const TAB_STOPS_BEFORE_TILE = 15;
+// Upper bound on Tab presses to reach the tile: covers the skip link, wordmark,
+// 3 nav links, each Site intro row, and any tiles ahead of it on the wall.
+const TAB_STOPS_BEFORE_TILE = 20;
 
 test("wall renders the groovebox faceplate tile from the content file", async ({
   page,
@@ -94,7 +95,10 @@ test("the title sits in the shared tile meta below the faceplate, once", async (
     clone.querySelectorAll('[aria-hidden="true"]').forEach((node) => node.remove());
     return clone.textContent ?? "";
   });
-  expect(spoken.startsWith(`01${elevatedBpm.title}${elevatedBpm.pitch}`)).toBe(true);
+  const expectedIndex = String(
+    listWallProjects().findIndex((project) => project.slug === "elevated-bpm") + 1,
+  ).padStart(2, "0");
+  expect(spoken.startsWith(`${expectedIndex}${elevatedBpm.title}${elevatedBpm.pitch}`)).toBe(true);
   expect(spoken).toMatch(/Open case study\s*$/);
   expect(spoken.split(elevatedBpm.title).length - 1).toBe(1);
   await expect(card).toHaveAccessibleName(new RegExp(elevatedBpm.title));
@@ -153,47 +157,6 @@ test("the faceplate has no empty band at any width", async ({ page }) => {
       expect(gap, `${width}px gap between faceplate sections`).toBeLessThanOrEqual(16);
     }
     expect(layout.laneShare, `${width}px bass lane share`).toBeGreaterThanOrEqual(0.3);
-  }
-});
-
-test("index, title, and art frame line up with the tile beside it", async ({
-  page,
-}) => {
-  const wall = listWallProjects().map((project) => project.slug);
-  const position = wall.indexOf("elevated-bpm");
-  // Two columns from 56rem: pairs are (0,1), (2,3)... so the row partner is position ^ 1.
-  // Below 56rem the pair stacks, so offsets are measured from each tile's own top edge.
-  const partner = wall[position ^ 1];
-  test.skip(!partner, "elevated-bpm has no tile beside it");
-
-  await page.goto("/");
-  const linkOf = (slug: string) =>
-    page.locator(`#work [data-tile-slug="${slug}"]`).getByRole("link");
-  const rows = async (link: Locator) =>
-    link.evaluate((el) => {
-      const top = el.getBoundingClientRect().top;
-      const art = el.firstElementChild!.getBoundingClientRect();
-      const meta = el.querySelector('[class$="__meta"]')!;
-      const at = (node: Element | null) => node!.getBoundingClientRect().top - top;
-      return {
-        artHeight: art.height,
-        index: at(meta.querySelector('[class$="__index"]')),
-        title: at(meta.querySelector("strong")),
-      };
-    });
-
-  for (const width of [390, 768, 1440]) {
-    await page.setViewportSize({ width, height: 900 });
-    await page.evaluate(() => document.fonts.ready);
-    await page.evaluate(
-      () => new Promise((resolve) => requestAnimationFrame(resolve)),
-    );
-
-    const bpm = await rows(linkOf("elevated-bpm"));
-    const partnerRows = await rows(linkOf(partner));
-    expect(Math.abs(bpm.artHeight - partnerRows.artHeight), `${width}px art height`).toBeLessThanOrEqual(1);
-    expect(Math.abs(bpm.index - partnerRows.index), `${width}px index row`).toBeLessThanOrEqual(1);
-    expect(Math.abs(bpm.title - partnerRows.title), `${width}px title row`).toBeLessThanOrEqual(1);
   }
 });
 
@@ -285,7 +248,7 @@ test("ambient animation pauses off-screen and resumes on re-entry", async ({
 }) => {
   await page.goto("/");
 
-  const motion = page.locator(".tile-motion").first();
+  const motion = page.locator('[data-tile-slug="elevated-bpm"]');
   const pointer = page.locator(".groovebox-tile__knob--cutoff .groovebox-tile__pointer");
 
   await motion.scrollIntoViewIfNeeded();

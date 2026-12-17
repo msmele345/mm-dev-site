@@ -4,7 +4,7 @@ Status: accepted — 2026-08-17
 
 ## Context
 
-Four animated tile-worlds on one page can compete for attention, burn battery, and hurt
+Several animated tile-worlds on one page can compete for attention, burn battery, and hurt
 Core Web Vitals — but a static wall isn't "dazzling," and mobile has no hover.
 
 ## Decision

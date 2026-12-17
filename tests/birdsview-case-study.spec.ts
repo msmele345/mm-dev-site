@@ -1,11 +1,10 @@
 import { expect, test } from "@playwright/test";
 import { spawnSync } from "node:child_process";
 import { birdsview } from "@/content/projects/authored/birdsview";
-import selection from "@/content/projects/selection.json";
 import { contrast, cssColor } from "./support/color";
 import { expectRenderedFont } from "./support/rendered-font";
 
-test("published birdsview case study renders complete curated content, artwork, fonts, metadata, and leaves featured wall unchanged", async ({ page, request }) => {
+test("published birdsview case study renders complete curated content, artwork, fonts, and metadata", async ({ page, request }) => {
   const response = await page.goto("/work/birdsview");
   expect(response?.status()).toBe(200);
 
@@ -99,21 +98,13 @@ test("published birdsview case study renders complete curated content, artwork, 
   expect(sitemap.status()).toBe(200);
   expect(await sitemap.text()).toContain("https://www.mitchmele.dev/work/birdsview</loc>");
 
-  // Publishing birdsview leaves the wall to the featured selection
-  await page.goto("/");
-  const wall = page.getByRole("region", { name: "Project wall" });
-  expect(
-    await wall.locator("[data-tile-slug]").evaluateAll((tiles) => tiles.map((t) => t.getAttribute("data-tile-slug"))),
-  ).toEqual(selection.featured);
-  await expect(wall.locator('[data-tile-slug="birdsview"]')).toHaveCount(0);
-
   // CLI publication gates
   const check = spawnSync("npm", ["run", "project", "--", "check", "birdsview"], {
     cwd: process.cwd(),
     encoding: "utf8",
   });
   expect(check.status, check.stderr).toBe(0);
-  expect(check.stdout).toContain("Stage: published");
+  expect(check.stdout).toContain("Stage: featured");
   expect(check.stdout).toContain("Content ready: yes");
   expect(check.stdout).toContain("Presentation registered: yes");
   expect(check.stdout).toContain("Presentation finished: yes");

@@ -7,8 +7,8 @@ build-time enrichment, the more-projects rail — consumes this field set.
 Author `src/content/projects/authored/<slug>.ts`, exporting the record under the
 camelCase of its slug (`elevated-bpm` → `elevatedBpm`), that `satisfies Project` from
 `src/content/projects/schema.ts`. Keep that import type-only so plain `node` can load
-the file. The type is the schema. The initial catalogue contains
-elevated-bpm, terminal-one, telescope, and sound-city.
+the file. The type is the schema. The catalogue contains
+birdsview, elevated-bpm, elevated-decks, terminal-one, telescope, and sound-city.
 See the [project update guide](project-update-guide.md) for onboarding and rotation.
 
 Copy is drafted from each source repo's CONCEPT / PRD / README. Files with
@@ -25,7 +25,7 @@ That review does not block shipping.
 | `invitation` | yes | Short verb phrase for the Site intro index ("Make a beat"), grounded in what the project documents it does. Featured tier only; rail entries have none. |
 | `draft` | yes | `true` until the owner edits the copy. |
 | `tile` | once published | Identity for a chameleon tile / themed case study. More-projects rail entries are a separate `RailProject` record with no tile (issue 08). |
-| `tile.motif` | with tile | What the tile *is* — `groovebox faceplate`, `trading terminal`, `star field`, `club flyer`. |
+| `tile.motif` | with tile | What the tile *is* — `painted-miniature globe`, `groovebox faceplate`, `two-deck DJ booth`, `trading terminal`, `star field`, `club flyer under a light rig`. |
 | `tile.displayFace` | with tile | Display typeface name. Follow `src/fonts.ts` and CSS conventions; this field does not automatically load a font. |
 | `tile.palette` | with tile | `ground`, `panel`, `ink`, `mute`, `accent`. Optional `steps` quad for sequencer LEDs. |
 | `story` | yes | Ordered sections. v1 uses `problem` → `build` → `result`. |
@@ -59,7 +59,7 @@ data in `src/content/projects/selection.json`, the only surface for either:
 ```
 
 `published` selects case-study routes; `featured` selects homepage membership and
-order independently. All four initial projects are published and featured. Published
+order independently. All six catalogue projects are published and featured. Published
 routes survive wall rotation: removing a `featured` slug retains its route, and
 `draft` copy is an independent review flag, not a publication switch.
 

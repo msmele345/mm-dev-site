@@ -1,6 +1,6 @@
 # 08 — Every Project wall row lines up its art, index, and title
 
-Status: needs-owner-approval
+Status: ready-for-owner-review
 
 ## Parent
 
@@ -59,30 +59,36 @@ using CSS subgrid:
 
 ## Acceptance criteria
 
-- [ ] A failing test, written first, finds the row partner of every tile in the
+- [x] A failing test, written first, finds the row partner of every tile in the
       featured selection, not only Elevated BPM. At 1440px it checks that the art
       bands match in height and that the index rows and title rows line up within
       1px. It reads the order from the selection, so it holds after Birdsview ticket 03.
-- [ ] The same test passes for a fixture wall in Birdsview ticket 03's order (birdsview,
+- [x] The same test passes for a fixture wall in Birdsview ticket 03's order (birdsview,
       elevated-bpm, elevated-decks, terminal-one, telescope, sound-city), so the
       alignment doesn't depend on today's pairs.
-- [ ] Below 56rem, tiles stack with their current spacing (`tests/home-spacing.spec.ts`
+- [x] Below 56rem, tiles stack with their current spacing (`tests/home-spacing.spec.ts`
       and `tests/polish-and-audit.spec.ts` responsive checks pass unchanged).
-- [ ] A tile alone in the last row (an odd-length wall) renders at its natural height.
-- [ ] Ticket 07's groovebox alignment test still passes, or is folded into the new
+- [x] A tile alone in the last row (an odd-length wall) renders at its natural height.
+- [x] Ticket 07's groovebox alignment test still passes, or is folded into the new
       all-rows test.
-- [ ] No identity's art, palette, motif, or motion changes. Captures at 390, 768, and
+- [x] No identity's art, palette, motif, or motion changes. Captures at 390, 768, and
       1440px show every row, stored under `docs/verification/showcase-refresh/08/`.
-- [ ] Crescendo exclusivity, Site intro index coupling, off-screen pause, keyboard
+- [x] Crescendo exclusivity, Site intro index coupling, off-screen pause, keyboard
       focus, and mobile touch specs pass unchanged.
-- [ ] `npm test`, `npm run lint`, `npm run typecheck`, and `npm run build` pass.
+- [x] `npm test`, `npm run lint`, `npm run typecheck`, and `npm run build` pass.
 - [ ] Owner approval of the aligned wall. Leave unchecked until the owner responds.
 
 ## Blocked by
 
-- Owner approval of this ticket, since it changes the wall layout.
-- Land it before or with [Birdsview ticket 03](../birdsview-featured/03-lead-the-wall.md).
-  If Birdsview ticket 03 lands first, its wall rows are out of line until this ticket
-  merges.
+Resolved — owner approved on 2026-12-17 to land alongside [Birdsview ticket 03](../birdsview-featured/03-lead-the-wall.md).
 
 ## Verification evidence
+
+- **TDD (red → green):** [tests/wall-row-alignment.spec.ts](../../tests/wall-row-alignment.spec.ts) was written first and failed red on `terminal-one / telescope art height` (`11.56px` offset before subgrid). After adding CSS subgrid in `src/app/globals.css`, both tests passed: the live featured selection at `1440px` + stacked spacing at `390px`/`768px`, and the fixture build covering both the 6-tile Birdsview-first order and an odd 3-tile wall.
+- **Visual inspection & regression catch:** inspecting `wall-1440.png` caught the Elevated BPM faceplate (`aspect-ratio: 460 / 272`) widening past its column when stretched to Birdsview's taller art band. Added a horizontal inner-padding bounds check to `tests/wall-row-alignment.spec.ts` (confirmed red: `1410.14 <= 1352`), then locked `.project-wall__grid .chameleon-tile > :first-child` to `width: 100%; min-width: 0; height: 100%;` (preserving identity `min-height: 17rem` rules verified by `tests/new-project-readiness.spec.ts`). Ticket 07's redundant `align-content: start` on `.chameleon-tile` was removed; `.groovebox-tile__faceplate`'s `aspect-ratio: 460 / 272` stays so the faceplate holds its proportions when unstretched. Ticket 07's single-pair alignment test was folded into `tests/wall-row-alignment.spec.ts`.
+- **Captures:**
+  - [`docs/verification/showcase-refresh/08/wall-390.png`](../../docs/verification/showcase-refresh/08/wall-390.png)
+  - [`docs/verification/showcase-refresh/08/wall-768.png`](../../docs/verification/showcase-refresh/08/wall-768.png)
+  - [`docs/verification/showcase-refresh/08/wall-1440.png`](../../docs/verification/showcase-refresh/08/wall-1440.png)
+- **Commands:** full Playwright suite `558 passed, 2 skipped` (0 failed); `npm run lint`, `npm run typecheck`, and `npm run build` (`24/24` static pages) all passed.
+- **Owner approval pending:** visual sign-off on the aligned wall captures above.

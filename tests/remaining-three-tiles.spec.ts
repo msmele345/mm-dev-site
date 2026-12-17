@@ -141,11 +141,11 @@ test("ambient tiles hand off a single crescendo", async ({ page }) => {
   await expect(page.locator('.tile-motion[data-crescendo="true"]')).toHaveCount(1);
 });
 
-test("reduced motion freezes all four tiles into deliberate static art", async ({ page }) => {
+test("reduced motion freezes every featured tile into deliberate static art", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
 
-  for (const slug of ["terminal-one", "telescope", "sound-city"]) {
+  for (const slug of selection.featured) {
     const tile = page.locator(`[data-tile-slug="${slug}"]`);
     const animatedParts = tile.locator("[data-anim]");
     await expect(animatedParts.first()).toHaveCSS("animation-name", "none");

@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { listWallProjects } from "@/content/projects/catalog";
 
-for (const { slug, screenshots } of listWallProjects()) {
+for (const { slug, screenshots, draft } of listWallProjects()) {
   test(`${slug} plates read as finished images, not author instructions`, async ({ page }) => {
     await page.goto(`/work/${slug}`);
 
@@ -16,12 +16,15 @@ for (const { slug, screenshots } of listWallProjects()) {
     }
   });
 
-  test(`${slug} is published without the draft-copy banner`, async ({ page }) => {
-    await page.goto(`/work/${slug}`);
+  // Owner-approved case studies omit the draft banner; records still in review keep it.
+  if (!draft) {
+    test(`${slug} is published without the draft-copy banner`, async ({ page }) => {
+      await page.goto(`/work/${slug}`);
 
-    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    await expect(page.getByText("Draft copy — pending review")).toHaveCount(0);
-  });
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+      await expect(page.getByText("Draft copy — pending review")).toHaveCount(0);
+    });
+  }
 }
 
 test("terminal-one console plate draws a slot-machine lever, not a labeled button", async ({ page, request }) => {
