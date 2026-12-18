@@ -1,19 +1,19 @@
 import { expect, test } from "@playwright/test";
-import { liveTransmission } from "./support/transmission-editorial";
+import { liveTransmission, updatedLabel } from "./support/transmission-editorial";
 
 test("Now Building points to the birdsview case study in the same tab with the internal cue", async ({ page }) => {
   await page.goto("/");
 
   const ledger = page.getByRole("region", { name: "Current Transmission" });
-  const { dispatch } = liveTransmission();
+  const { updatedOn, nowBuilding, nextExperiment, dispatch } = liveTransmission();
 
   await expect(ledger.getByRole("heading", { level: 3 })).toHaveText([
-    "BIRDSVIEW",
+    nowBuilding.headline,
     dispatch.title,
-    "PIRATE WORLD",
+    nextExperiment.headline,
   ]);
-  const buildingArticle = ledger.getByRole("article", { name: "BIRDSVIEW" });
-  const buildingLink = ledger.getByRole("link", { name: "BIRDSVIEW", exact: true });
+  const buildingArticle = ledger.getByRole("article", { name: nowBuilding.headline });
+  const buildingLink = ledger.getByRole("link", { name: nowBuilding.headline, exact: true });
   await expect(buildingLink).toHaveAttribute("href", "/work/birdsview");
   await expect(buildingLink).not.toHaveAttribute("target");
   await expect(buildingLink).not.toHaveAttribute("rel");
@@ -22,17 +22,13 @@ test("Now Building points to the birdsview case study in the same tab with the i
   await expect(buildingArticle.locator("p").last()).toHaveText("Case study →");
   await expect(ledger.getByText("Repository", { exact: false })).toHaveCount(0);
 
-  await expect(ledger.getByText("UPDATED · 17 DEC 2026")).toBeVisible();
-  await expect(ledger.locator("header time")).toHaveAttribute("datetime", "2026-12-17");
+  await expect(ledger.getByText(updatedLabel(updatedOn))).toBeVisible();
+  await expect(ledger.locator("header time")).toHaveAttribute("datetime", updatedOn);
 
-  await expect(buildingArticle.locator("p").nth(1)).toHaveText(
-    "Explore a 3D globe, bird's-eye views, and surprising geography facts.",
-  );
+  await expect(buildingArticle.locator("p").nth(1)).toHaveText(nowBuilding.supportingText);
 
-  const experimentArticle = ledger.getByRole("article", { name: "PIRATE WORLD" });
-  await expect(experimentArticle.locator("p").nth(1)).toHaveText(
-    "Exploring a 3D pirate adventure for players of all ages.",
-  );
+  const experimentArticle = ledger.getByRole("article", { name: nextExperiment.headline });
+  await expect(experimentArticle.locator("p").nth(1)).toHaveText(nextExperiment.supportingText);
   await expect(experimentArticle.locator("p").last()).toHaveText("IN CONCEPT");
 
   await expect(page.locator('a[href*="github.com/msmele345/birdsview"]')).toHaveCount(0);

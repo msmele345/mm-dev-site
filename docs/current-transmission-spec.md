@@ -40,7 +40,7 @@ wall and before More projects. It presents three signals in this reading order:
 
 | Signal | Source | Launch content | Interaction |
 | --- | --- | --- | --- |
-| Now Building | Manually curated | BIRDSVIEW | Link to its repository |
+| Now Building | Manually curated | BIRDSVIEW | Link to its published case study at `/work/birdsview` |
 | Latest Dispatch | Newest published blog post | Derived title, summary, and publication date | Link to the post |
 | Next Experiment | Manually curated | PIRATE WORLD, with IN CONCEPT status | Non-interactive |
 
