@@ -3,11 +3,11 @@ export type { TransmissionEditorial } from "../lib/current-transmission";
 
 /** Editable launch drafts; update the date when revising the manual signals. */
 export const currentTransmission: TransmissionEditorial = {
-  updatedOn: "2026-09-30",
+  updatedOn: "2026-12-17",
   nowBuilding: {
     headline: "BIRDSVIEW",
     supportingText: "Explore a 3D globe, bird's-eye views, and surprising geography facts.",
-    destination: "https://github.com/msmele345/birdsview",
+    destination: "/work/birdsview",
   },
   nextExperiment: {
     headline: "PIRATE WORLD",

@@ -16,6 +16,13 @@ wide-layout implementation decisions below were reworded to state the revised pl
 directly. The Problem Statement is kept as originally written, as the record of what
 prompted the feature.
 
+Destination revision on 2026-12-17. Now Building points to `/work/birdsview`
+instead of the private GitHub repository `https://github.com/msmele345/birdsview`.
+The private repository returned 404 for visitors, and the published Birdsview case
+study replaced it as the public destination. See the
+[Birdsview featured project spec](birdsview-featured-project-spec.md) and
+[ticket 04](../issues/birdsview-featured/04-now-building-to-case-study.md).
+
 ## Problem Statement
 
 The home page has a large unused band between the hero and the Project wall. The
@@ -33,7 +40,7 @@ wall and before More projects. It presents three signals in this reading order:
 
 | Signal | Source | Launch content | Interaction |
 | --- | --- | --- | --- |
-| Now Building | Manually curated | BIRDSVIEW | Link to its repository |
+| Now Building | Manually curated | BIRDSVIEW | Link to its published case study at `/work/birdsview` |
 | Latest Dispatch | Newest published blog post | Derived title, summary, and publication date | Link to the post |
 | Next Experiment | Manually curated | PIRATE WORLD, with IN CONCEPT status | Non-interactive |
 
@@ -103,6 +110,9 @@ fallback rather than a missing signal.
 - **Now Building launch:** use BIRDSVIEW and the verified repository destination
   `https://github.com/msmele345/birdsview`. The earlier MM-DEV-SITE selection was
   superseded by the owner's clarification that Birdsview is still in development.
+  On 2026-12-17, Now Building changed to `/work/birdsview` because the GitHub
+  repository is private and returned 404 for visitors. Using the internal case-study
+  path opens `/work/birdsview` in the same tab with the "Case study →" footer cue.
 - **Next Experiment launch:** use PIRATE WORLD as an editable placeholder for a
   possible 3D pirate-world game for all ages. It represents a project-level idea,
   rather than routine maintenance or an individual portfolio-site feature. It is
