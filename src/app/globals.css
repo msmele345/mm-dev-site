@@ -1019,8 +1019,10 @@ body {
   height: 100%;
   padding: clamp(1.25rem, 3vw, 2rem);
   overflow: hidden;
-  /* Keep keyboard focus clear of the sticky header when a tall tile scrolls into view. */
-  scroll-margin-top: 4.5rem;
+  /* Keep keyboard focus (and its 5px outer ring) clear of the sticky header when a
+     tall tile scrolls into view: browsers center the scroll-margin box vertically,
+     halving the margin's lift on the top edge when tile height approaches the viewport. */
+  scroll-margin-top: 7rem;
   background: var(--tile-ground);
   border: var(--line) solid color-mix(in srgb, var(--tile-ink) 8%, transparent);
   color: var(--tile-ink);
@@ -1088,16 +1090,19 @@ body {
   }
 }
 
-/* ── Enrichment (ADR 0004): build-time GitHub stats ──
-   Deliberately dressed in the chrome's electric lime rather than the
+/* ── Enrichment and Tile ledger (ADR 0004) ──
+   Build-time GitHub stats and the curated ledger line for private-source
+   tiles. Deliberately dressed in the chrome's electric lime rather than the
    project's own palette. These are the site reporting on the project, not
    part of the project's identity — so they read the same on every tile and
-   every case study, and their absence leaves no hole. */
-.enrichment {
+   every case study, and a missing public stats fetch leaves no hole. */
+.enrichment,
+.tile-ledger {
   font-family: var(--font-body), monospace;
 }
 
-.enrichment__chip {
+.enrichment__chip,
+.tile-ledger__chip {
   display: inline-flex;
   gap: 0.4rem;
   align-items: baseline;
@@ -1108,7 +1113,8 @@ body {
 }
 
 /* Tile: one compact strip under the pitch, inside the card's link. */
-.enrichment--tile {
+.enrichment--tile,
+.tile-ledger {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem 0.7rem;
@@ -1120,17 +1126,20 @@ body {
   text-transform: uppercase;
 }
 
-.enrichment--tile .enrichment__figure {
+.enrichment--tile .enrichment__figure,
+.tile-ledger__figure {
   white-space: nowrap;
 }
 
-.enrichment--tile .enrichment__figure + .enrichment__figure::before {
+.enrichment--tile .enrichment__figure + .enrichment__figure::before,
+.tile-ledger__figure + .tile-ledger__figure::before {
   margin-right: 0.7rem;
   color: rgb(198 255 0 / 45%);
   content: "·";
 }
 
-.enrichment--tile .enrichment__chip {
+.enrichment--tile .enrichment__chip,
+.tile-ledger__chip {
   padding: 0.15rem 0.4rem;
 }
 
