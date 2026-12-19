@@ -22,3 +22,6 @@ Follow the [project update guide](../../docs/project-update-guide.md), the TDD
 cadence, and the feature-branch workflow. Record verification evidence in the ticket
 being worked, with captures under `docs/verification/showcase-refresh/<ticket>/`.
 Agent inspection never checks off an owner-approval criterion.
+
+Follow-up polish from the 2026-12-18 production review lives in
+[`polish/`](polish/README.md).
