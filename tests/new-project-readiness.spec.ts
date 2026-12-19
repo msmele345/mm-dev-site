@@ -71,6 +71,7 @@ test.describe("onboarding a synthetic bespoke identity through the real build", 
 
     // The stand-in has no such repository: enrichment fails for this project only.
     await expect(tile.locator(".enrichment")).toHaveCount(0);
+    await expect(tile.locator(".tile-ledger")).toHaveCount(0);
     await expect(wall.locator('[data-tile-slug="telescope"] .enrichment')).toContainText("222 commits");
 
     await page.emulateMedia({ reducedMotion: "reduce" });
@@ -217,6 +218,8 @@ test.describe("onboarding a synthetic bespoke identity through the real build", 
     await expect(tile.locator("strong")).toHaveText(project.title);
     await expect(tile.locator(".signal-loom-tile__pitch")).toHaveText(project.pitch);
     await expect(tile.locator(".enrichment")).toHaveCount(0);
+    await expect(tile.locator(".tile-ledger .tile-ledger__figure")).toHaveText(["Private source"]);
+    await expect(tile.locator(".tile-ledger .tile-ledger__chip")).toHaveText(project.stack.slice(0, 3));
     await tile.click();
     await expect(page).toHaveURL(`${origin}/work/signal-loom`);
 

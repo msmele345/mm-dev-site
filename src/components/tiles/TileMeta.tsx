@@ -1,5 +1,12 @@
+/**
+ * @jsxImportSource react
+ *
+ * Pinned so this component can be rendered in a unit test — same reason as
+ * ProjectStats. Matches tsconfig's `react-jsx`, so it is a no-op for Next.
+ */
 import type { CSSProperties } from "react";
 import ProjectStats from "@/components/ProjectStats";
+import TileLedger from "@/components/tiles/TileLedger";
 import type { EnrichedProject } from "@/content/projects/enrichment";
 import type { TilePalette } from "@/content/projects/schema";
 
@@ -19,7 +26,11 @@ export default function TileMeta({
       </span>
       <strong>{project.title}</strong>
       <span className={`${classPrefix}__pitch`}>{project.pitch}</span>
-      <ProjectStats stats={project.stats} variant="tile" />
+      {project.links.repo?.trim() ? (
+        <ProjectStats stats={project.stats} variant="tile" />
+      ) : (
+        <TileLedger links={project.links} stack={project.stack} />
+      )}
       <span className={`${classPrefix}__go`}>
         Open case study <span aria-hidden="true">→</span>
       </span>

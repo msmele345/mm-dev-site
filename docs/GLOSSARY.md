@@ -29,6 +29,10 @@ Domain vocabulary for the site. Issues, ADRs, and code use these terms.
   identity, links, screenshots). See ADR 0004.
 - **Enrichment** — build-time layering of live GitHub stats (commits, last push,
   languages) onto curated content. Never a runtime dependency.
+- **Tile ledger** — the chrome-lime line shown on a private-source featured tile (a
+  record omitting `links.repo`) in place of Enrichment: `PRIVATE SOURCE`, `LIVE DEMO`
+  when `links.demo` is set, and the first three curated stack chips. Plain text from
+  the curated content file, not a link or GitHub lookup.
 - **Ambient state** — a tile's idle animation: subtle, low-frequency life.
 - **Crescendo** — a tile's full-energy state on hover/focus, on the matching Site intro
   index row's hover/focus (or tap-and-hold / dominant-in-view on mobile). One tile at a

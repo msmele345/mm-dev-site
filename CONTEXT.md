@@ -118,3 +118,4 @@ Use the terms defined in [`docs/GLOSSARY.md`](docs/GLOSSARY.md), especially:
 - Static state
 - Curated content
 - Enrichment
+- Tile ledger
