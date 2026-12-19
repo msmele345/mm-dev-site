@@ -54,6 +54,8 @@
 
 .terminal-tile__screen {
   position: relative;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
   min-height: 17rem;
   padding: 1rem;
@@ -78,9 +80,12 @@
 
 .terminal-tile__score { margin: 1.35rem 0 0; color: var(--tile-ink); font-size: clamp(3rem, 9vw, 5.5rem); font-variant-numeric: tabular-nums; line-height: 0.8; }
 
-.terminal-tile__signal { margin: 0.7rem 0 0; color: var(--tile-accent); font-size: 0.62rem; letter-spacing: 0.12em; }
+.terminal-tile__signal { margin: 0.7rem 0 1.25rem; color: var(--tile-accent); font-size: 0.62rem; letter-spacing: 0.12em; }
 
-.terminal-tile__reels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+/* The reels sit on the screen's floor: when the wall's subgrid stretches the
+   screen to a taller row partner's art band, the extra height opens between
+   the readout and the reels instead of as a dead band below them. */
+.terminal-tile__reels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; margin: auto 0 0; padding: 0; list-style: none; }
 
 .terminal-tile__reels li { display: grid; min-height: 3.4rem; place-items: center; overflow: hidden; background: var(--tile-ground); border: 1px solid var(--tile-mute); }
 

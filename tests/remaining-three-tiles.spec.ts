@@ -219,3 +219,25 @@ test("tap-and-hold owns the mobile crescendo and off-screen motion pauses", asyn
   await expect(motion).toHaveAttribute("data-in-view", "false");
   await expect(animated).toHaveCSS("animation-play-state", "paused");
 });
+
+test("terminal-one screen fills its art band with no dead space below the reels", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const terminal = page.locator('#work [data-tile-slug="terminal-one"]').getByRole("link");
+
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    const { reelsBottom, screenInnerBottom } = await terminal.evaluate((el) => {
+      const screen = el.querySelector(".terminal-tile__screen")!;
+      const style = getComputedStyle(screen);
+      const rect = screen.getBoundingClientRect();
+      return {
+        reelsBottom: screen.querySelector(".terminal-tile__reels")!.getBoundingClientRect().bottom,
+        screenInnerBottom: rect.bottom - parseFloat(style.borderBottomWidth) - parseFloat(style.paddingBottom),
+      };
+    });
+    // The reels sit on the screen's floor whatever height a taller row partner stretches it to.
+    expect(Math.abs(screenInnerBottom - reelsBottom), `reels on screen floor at ${width}px`).toBeLessThanOrEqual(1);
+  }
+});
