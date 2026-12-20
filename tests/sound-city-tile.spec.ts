@@ -229,4 +229,119 @@ test.describe("Sound City Violet haze rig tile", () => {
         ),
     ).toBe(true);
   });
+
+  test("poster drops its amber frame while keeping amber signal elements, full-bleed rig, and visible gutter battens", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.evaluate(() => document.fonts.ready);
+
+    const wall = projectWall(page);
+    const tile = wall.locator('[data-tile-slug="sound-city"]').getByRole("link");
+    const decorativePoster = tile.locator('[aria-hidden="true"]').first();
+    const rigSvg = decorativePoster.locator("svg");
+
+    await tile.scrollIntoViewIfNeeded();
+
+    // Poster has no visible border
+    await expect(decorativePoster).toHaveCSS("border-top-width", "0px");
+    await expect(decorativePoster).toHaveCSS("border-right-width", "0px");
+    await expect(decorativePoster).toHaveCSS("border-bottom-width", "0px");
+    await expect(decorativePoster).toHaveCSS("border-left-width", "0px");
+
+    // Rig SVG runs to the poster's edge
+    const posterBox = await decorativePoster.boundingBox();
+    const rigBox = await rigSvg.boundingBox();
+    expect(posterBox).not.toBeNull();
+    expect(rigBox).not.toBeNull();
+    expect(Math.abs(rigBox!.x - posterBox!.x)).toBeLessThanOrEqual(1);
+    expect(Math.abs(rigBox!.y - posterBox!.y)).toBeLessThanOrEqual(1);
+    expect(Math.abs(rigBox!.width - posterBox!.width)).toBeLessThanOrEqual(1);
+    expect(Math.abs(rigBox!.height - posterBox!.height)).toBeLessThanOrEqual(1);
+
+    // Flyer signal elements stay amber (#ffb000)
+    const amber = cssColor("#ffb000");
+    await expect(
+      decorativePoster.getByText("CHI / SOURCE VERIFIED", { exact: true }),
+    ).toHaveCSS("color", amber);
+    const lineup = decorativePoster.locator(".sound-city-tile__lineup");
+    await expect(lineup).toHaveCSS("border-top-width", "4px");
+    await expect(lineup).toHaveCSS("border-top-color", amber);
+    await expect(tile.locator(".sound-city-tile__index")).toHaveCSS("color", amber);
+    await expect(tile.locator(".sound-city-tile__go")).toHaveCSS("color", amber);
+
+    // Shared tile shell hover border stays amber while poster stays unframed
+    await tile.hover();
+    await expect(tile).toHaveCSS("border-top-color", amber);
+    await expect(decorativePoster).toHaveCSS("border-top-width", "0px");
+    await page.mouse.move(0, 0);
+
+    // Side battens stay pinned to poster gutters and visible from 320px to 1536px
+    for (const width of [320, 390, 768, 1440, 1536]) {
+      await page.setViewportSize({ width, height: 900 });
+      await tile.scrollIntoViewIfNeeded();
+      await page.evaluate(
+        () => new Promise((resolve) => requestAnimationFrame(resolve)),
+      );
+
+      const layout = await decorativePoster.evaluate((poster) => {
+        const posterRect = poster.getBoundingClientRect();
+        const battens = [...poster.querySelectorAll(".sound-city-tile__batten")].map(
+          (batten) => {
+            const rect = batten.getBoundingClientRect();
+            return {
+              left: rect.left,
+              right: rect.right,
+              top: rect.top,
+              bottom: rect.bottom,
+              width: rect.width,
+              height: rect.height,
+            };
+          },
+        );
+        return {
+          poster: {
+            left: posterRect.left,
+            right: posterRect.right,
+            top: posterRect.top,
+            bottom: posterRect.bottom,
+          },
+          battens,
+        };
+      });
+
+      expect(layout.battens, `batten count at ${width}px`).toHaveLength(2);
+      const [leftBatten, rightBatten] = layout.battens;
+
+      for (const [label, batten] of [
+        ["left", leftBatten],
+        ["right", rightBatten],
+      ] as const) {
+        expect(batten.width, `${label} batten width at ${width}px`).toBeGreaterThanOrEqual(2);
+        expect(batten.height, `${label} batten height at ${width}px`).toBeGreaterThan(100);
+        expect(batten.top, `${label} batten top at ${width}px`).toBeGreaterThanOrEqual(
+          layout.poster.top,
+        );
+        expect(batten.bottom, `${label} batten bottom at ${width}px`).toBeLessThanOrEqual(
+          layout.poster.bottom,
+        );
+      }
+
+      expect(leftBatten.left, `left batten inside at ${width}px`).toBeGreaterThanOrEqual(
+        layout.poster.left,
+      );
+      expect(
+        leftBatten.left - layout.poster.left,
+        `left batten gutter at ${width}px`,
+      ).toBeLessThanOrEqual(16);
+      expect(rightBatten.right, `right batten inside at ${width}px`).toBeLessThanOrEqual(
+        layout.poster.right,
+      );
+      expect(
+        layout.poster.right - rightBatten.right,
+        `right batten gutter at ${width}px`,
+      ).toBeLessThanOrEqual(16);
+    }
+  });
 });
