@@ -231,7 +231,7 @@ The primary decisions follow [chameleon-tile identity](adr/0002-chameleon-tile-s
 [Chrome identity](adr/0003-ink-black-chrome-electric-lime.md),
 [curated content and optional enrichment](adr/0004-curated-content-plus-build-time-github-enrichment.md),
 and [motion behavior](adr/0006-motion-ambient-plus-hover-crescendo.md).
-Use [the glossary](GLOSSARY.md) for vocabulary and the existing
+Use [the glossary](../GLOSSARY.md) for vocabulary and the existing
 [content schema](content-schema.md) as the starting authoring contract.
 
 The historical v1 choice of four featured projects describes the initial lineup.
