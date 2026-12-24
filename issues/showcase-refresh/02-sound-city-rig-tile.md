@@ -53,7 +53,7 @@ SVG and CSS only. No WebGL, canvas, or new dependency.
   - [`docs/verification/showcase-refresh/02/tile-crescendo-1440.png`](../../docs/verification/showcase-refresh/02/tile-crescendo-1440.png)
   - [`docs/verification/showcase-refresh/02/tile-reduced-motion-1440.png`](../../docs/verification/showcase-refresh/02/tile-reduced-motion-1440.png)
   - Visual check confirmed one-point perspective 4-row / 5-spine truss ceiling in the top ~40% fly space, pinned violet side battens visible across 390/768/1440px, clear ambient-to-crescendo beam convergence behind `TONIGHT`, crisp flyer contrast, and balanced row height beside Telescope.
-- **Docs updated:** [`CONTEXT.md`](../../CONTEXT.md), [`docs/adr/0002-chameleon-tile-showcase.md`](../../docs/adr/0002-chameleon-tile-showcase.md) (with amendment rationale), [`docs/GLOSSARY.md`](../../docs/GLOSSARY.md), and [`docs/project-review/sound-city.md`](../../docs/project-review/sound-city.md).
+- **Docs updated:** [`CONTEXT.md`](../../AGENTS.md), [`docs/adr/0002-chameleon-tile-showcase.md`](../../docs/adr/0002-chameleon-tile-showcase.md) (with amendment rationale), [`docs/GLOSSARY.md`](../../GLOSSARY.md), and [`docs/project-review/sound-city.md`](../../docs/project-review/sound-city.md).
 - **Checks:**
   - `npm run project -- check sound-city`: `Stage: featured`, `Content ready: yes`, `Presentation registered: yes`, `Presentation finished: yes` (0 findings)
   - `npm run typecheck`: passed

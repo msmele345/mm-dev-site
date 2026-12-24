@@ -236,7 +236,7 @@ checks that mirror private implementation, and snapshots of internal data wiring
 ## Further Notes
 
 Decision provenance: [resolved grilling record](plan/plan-history/12-current-transmission.md)
-and [project vocabulary](GLOSSARY.md). The feature follows the existing decisions on
+and [project vocabulary](../GLOSSARY.md). The feature follows the existing decisions on
 [Chrome identity](adr/0003-ink-black-chrome-electric-lime.md),
 [curated content and enrichment](adr/0004-curated-content-plus-build-time-github-enrichment.md),
 [MDX authoring](adr/0005-mdx-in-repo-blog.md), and
